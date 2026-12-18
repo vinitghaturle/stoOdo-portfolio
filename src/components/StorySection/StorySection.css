@@ -1,0 +1,117 @@
+.story-section {
+  position: relative;
+  background: #1A1E5E;
+  overflow: hidden;
+  min-height: 1010px;
+}
+
+.story-dusk-sky {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 400px;
+  display: block;
+}
+
+.story-stars {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1010px;
+}
+
+.story-crescent {
+  position: absolute;
+  left: 79%;
+  top: 430px;
+  width: 130px;
+  height: 130px;
+}
+
+.story-badge-wrap {
+  position: absolute;
+  left: 3%;
+  top: 34px;
+}
+
+.story-pixel-wrap {
+  position: absolute;
+  left: 68%;
+  top: 226px;
+  line-height: 0;
+}
+
+.story-content {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 450px 40px 130px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.story-heading {
+  margin: 0;
+  font-weight: 400;
+}
+
+.story-line-top {
+  line-height: 1.02;
+}
+
+.story-line-mid {
+  line-height: 1.02;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.story-wave {
+  width: 80px;
+  height: 70px;
+}
+
+.story-wave--right {
+  transform: scaleX(-1);
+}
+
+.story-line-louder {
+  line-height: 0.95;
+  margin-top: 10px;
+  transform: rotate(-2.5deg);
+}
+
+.story-sub-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding-right: 12%;
+}
+
+.story-than-words {
+  font-family: 'Gochi Hand', cursive;
+  font-size: clamp(28px, 3vw, 44px);
+  color: #F9F5E8;
+  transform: rotate(2deg);
+}
+
+.story-squiggle {
+  width: 150px;
+  height: 16px;
+}
+
+.story-torn-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 40px;
+  display: block;
+}

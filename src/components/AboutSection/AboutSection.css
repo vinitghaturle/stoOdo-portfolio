@@ -1,0 +1,246 @@
+.about-section {
+  position: relative;
+  background: #F0D98F;
+  overflow: hidden;
+  min-height: 800px;
+}
+
+.about-sun-decor {
+  position: absolute;
+  right: -70px;
+  top: -60px;
+  line-height: 0;
+}
+
+.about-sun-svg {
+  width: 380px;
+  height: 380px;
+}
+
+.about-badge-wrap {
+  position: absolute;
+  right: 20px;
+  top: 78px;
+}
+
+.about-sunflower-lg {
+  position: absolute;
+  right: -60px;
+  bottom: 30px;
+  line-height: 0;
+  transform: rotate(14deg);
+}
+
+.about-sunflower-sm {
+  position: absolute;
+  right: 190px;
+  bottom: 96px;
+  line-height: 0;
+  transform: rotate(-10deg);
+}
+
+.about-container {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 130px 60px 150px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 70px;
+  align-items: center;
+}
+
+.about-photos {
+  position: relative;
+  min-height: 540px;
+}
+
+.about-polaroid-main {
+  position: absolute;
+  left: 20px;
+  top: 10px;
+  width: 360px;
+  background: #FFFDF4;
+  border: 3px solid #17150F;
+  padding: 16px 16px 52px;
+  box-sizing: border-box;
+  transform: rotate(-4deg);
+  box-shadow: 9px 9px 0 #17150F;
+}
+
+.about-tape {
+  position: absolute;
+  width: 88px;
+  height: 26px;
+  background: rgba(255, 196, 60, 0.82);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.about-tape--tl {
+  left: -28px;
+  top: -8px;
+  transform: rotate(-38deg);
+}
+
+.about-tape--tr {
+  right: -30px;
+  top: -6px;
+  transform: rotate(34deg);
+}
+
+.about-tape--top {
+  left: 50%;
+  margin-left: -44px;
+  top: -14px;
+  transform: rotate(-3deg);
+}
+
+.about-photo-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #E4CF8C;
+  border: 2px dashed #5B3A14;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Silkscreen, monospace;
+  font-size: 12px;
+  color: #5B3A14;
+}
+
+.about-polaroid-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: left;
+  padding-left: 20px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 24px;
+  color: #17150F;
+}
+
+.about-polaroid-pixel {
+  position: absolute;
+  left: 290px;
+  top: 330px;
+  width: 190px;
+  background: #FFB300;
+  border: 3px solid #17150F;
+  padding: 14px 14px 40px;
+  box-sizing: border-box;
+  transform: rotate(6deg);
+  box-shadow: 6px 6px 0 #17150F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-pixel-frame {
+  background: #F9F5E8;
+  border: 2.5px solid #17150F;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+  box-sizing: border-box;
+  line-height: 0;
+}
+
+.about-pixel-caption {
+  position: absolute;
+  bottom: 8px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 20px;
+  color: #17150F;
+}
+
+.about-content {
+  position: relative;
+}
+
+.about-heading {
+  margin-bottom: 22px;
+  line-height: 1.02;
+}
+
+.about-formal-name {
+  font-family: 'Gochi Hand', cursive;
+  font-size: 25px;
+  color: #5B3A14;
+  transform: rotate(-1deg);
+  margin-bottom: 18px;
+}
+
+.about-bio {
+  margin: 0 0 26px;
+  font-family: Karla, sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #2A1D0B;
+  max-width: 540px;
+  text-wrap: pretty;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.about-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px 10px 30px;
+  background: #FFFDF4;
+  border: 2.5px solid #17150F;
+  border-radius: 4px 16px 16px 4px;
+  font-family: Silkscreen, monospace;
+  font-size: 12px;
+  color: #17150F;
+  box-shadow: 3px 3px 0 #17150F;
+}
+
+.about-tag-hole {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  margin-top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #F0D98F;
+  border: 2px solid #17150F;
+  box-sizing: border-box;
+}
+
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 28px;
+  color: #2B3DB0;
+  text-decoration: none;
+}
+
+.about-cta-arrow {
+  width: 84px;
+  height: 48px;
+  transform: rotate(70deg);
+}
+
+.about-torn-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 46px;
+  display: block;
+}

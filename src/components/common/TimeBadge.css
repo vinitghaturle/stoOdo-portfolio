@@ -1,0 +1,21 @@
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 12px;
+  background: #F9F5E8;
+  border: 3px solid #17150F;
+  box-shadow: 4px 4px 0 #17150F;
+  font-family: Silkscreen, monospace;
+  font-size: 13px;
+  color: #17150F;
+}
+
+.time-badge__icon {
+  width: 21px;
+  height: 21px;
+}
+
+.time-badge__label {
+  opacity: 0.75;
+}

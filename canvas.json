@@ -1,0 +1,24 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 1100,
+      "y": -1253,
+      "w": 1440,
+      "h": 6500,
+      "title": "Portfolio: sunrise to sunrise",
+      "expand": "fill"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "image-yytyyq",
+      "kind": "image",
+      "x": -272,
+      "y": -1253,
+      "w": 1200,
+      "h": 4166,
+      "src": "./assets/66a0477074588ff0052998ba86b61aae.webp"
+    }
+  ]
+}

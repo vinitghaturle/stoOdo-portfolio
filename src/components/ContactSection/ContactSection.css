@@ -1,0 +1,257 @@
+.contact-section {
+  position: relative;
+  background: #F9F5E8;
+  overflow: hidden;
+  min-height: 1180px;
+}
+
+.contact-sunflower-tl {
+  position: absolute;
+  left: -60px;
+  top: -50px;
+  line-height: 0;
+  transform: rotate(-12deg);
+}
+
+.contact-badge-wrap {
+  position: absolute;
+  left: 150px;
+  top: 20px;
+}
+
+.contact-container {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 150px 60px 80px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-left {
+  position: relative;
+  min-height: 620px;
+}
+
+.contact-heading {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.contact-heading-line {
+  margin-top: 6px;
+}
+
+.contact-dream-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 29px;
+  color: #5B3A14;
+  transform: rotate(-1.5deg);
+}
+
+.contact-dream-arrow {
+  width: 84px;
+  height: 48px;
+}
+
+.contact-characters {
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  line-height: 0;
+  margin-top: 60px;
+}
+
+.contact-sunflower-char {
+  line-height: 0;
+}
+
+.contact-form {
+  position: relative;
+  background: #FFFDF4;
+  border: 3px solid #17150F;
+  box-shadow: 10px 10px 0 #2B3DB0;
+  padding: 44px 36px 36px;
+  box-sizing: border-box;
+  transform: rotate(0.6deg);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-stamp {
+  position: absolute;
+  right: 24px;
+  top: -26px;
+  width: 92px;
+  background: #FFB300;
+  border: 3px dashed #17150F;
+  padding: 8px;
+  box-sizing: border-box;
+  transform: rotate(5deg);
+  line-height: 0;
+  box-shadow: 3px 3px 0 #17150F;
+}
+
+.contact-stamp-inner {
+  background: #F9F5E8;
+  border: 2px solid #17150F;
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.contact-postmark {
+  position: absolute;
+  right: 112px;
+  top: -18px;
+  width: 104px;
+  height: 104px;
+  transform: rotate(-14deg);
+}
+
+.contact-salutation {
+  font-family: 'Gochi Hand', cursive;
+  font-size: 30px;
+  color: #17150F;
+  margin-bottom: 2px;
+}
+
+.contact-name-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 22px;
+}
+
+.contact-field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: Silkscreen, monospace;
+  font-size: 12px;
+  color: #2B3DB0;
+  letter-spacing: 0.06em;
+}
+
+.contact-input {
+  height: 46px;
+  box-sizing: border-box;
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 2.5px solid #17150F;
+  background: transparent;
+  font-family: Karla, sans-serif;
+  font-size: 17px;
+  color: #17150F;
+  outline: none;
+}
+
+.contact-textarea {
+  box-sizing: border-box;
+  padding: 0 2px;
+  border: none;
+  border-bottom: 2.5px solid #17150F;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(transparent 0 33px, #B7C0F0 33px 35px);
+  line-height: 35px;
+  min-height: 140px;
+  resize: vertical;
+  font-family: Karla, sans-serif;
+  font-size: 17px;
+  color: #17150F;
+  outline: none;
+}
+
+.contact-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-family: Karla, sans-serif;
+  font-size: 15.5px;
+  color: #2A1D0B;
+}
+
+.contact-checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: #2B3DB0;
+  margin: 0;
+}
+
+.contact-submit {
+  height: 58px;
+  border: 3px solid #17150F;
+  background: #17150F;
+  color: #F9F5E8;
+  font-family: 'Bowlby One', Impact, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 #FFB300;
+}
+
+.contact-footer {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 60px 70px;
+  box-sizing: border-box;
+}
+
+.contact-footer-row {
+  border-top: 3px dashed #17150F;
+  padding-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 28px;
+  color: #2B3DB0;
+  text-decoration: none;
+}
+
+.contact-top-arrow {
+  width: 84px;
+  height: 48px;
+  transform: rotate(-80deg);
+}
+
+.contact-socials {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-family: Silkscreen, monospace;
+  font-size: 13px;
+}
+
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #2B3DB0;
+}
+
+.contact-copyright {
+  margin-top: 12px;
+  font-family: Silkscreen, monospace;
+  font-size: 11px;
+  color: #5B3A14;
+}
