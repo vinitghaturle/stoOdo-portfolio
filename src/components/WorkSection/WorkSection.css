@@ -142,6 +142,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.work-nav-btn:hover {
+  transform: scale(1.06);
+}
+
+.work-nav-btn:active {
+  transform: scale(0.96);
 }
 
 .work-nav-btn--prev {
@@ -173,10 +182,16 @@
 }
 
 .work-cards {
+  overflow: hidden;
+  padding-top: 14px;
+  margin-top: -8px;
+}
+
+.work-cards-track {
   display: flex;
   gap: 30px;
-  overflow: hidden;
-  padding-top: 6px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .work-card {
@@ -254,51 +269,4 @@
   font-size: 11px;
   color: #D9D4BE;
   margin-top: 4px;
-}
-
-.work-ruler {
-  position: relative;
-  margin: 70px 60px 0;
-  height: 60px;
-}
-
-.work-ruler-ticks {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 22px;
-  background-image:
-    repeating-linear-gradient(90deg, #8C93D8 0 2px, transparent 2px 14px),
-    repeating-linear-gradient(90deg, #F9F5E8 0 2px, transparent 2px 70px);
-  background-size: auto 12px, auto 22px;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-}
-
-.work-ruler-needle {
-  position: absolute;
-  left: 24%;
-  bottom: 0;
-  width: 3px;
-  height: 44px;
-  background: #E0452F;
-}
-
-.work-ruler-pixel {
-  position: absolute;
-  left: 24%;
-  margin-left: -23px;
-  bottom: 44px;
-  line-height: 0;
-}
-
-.work-ruler-here {
-  position: absolute;
-  left: calc(24% + 30px);
-  bottom: 62px;
-  font-family: 'Gochi Hand', cursive;
-  font-size: 22px;
-  color: #F9F5E8;
-  white-space: nowrap;
 }

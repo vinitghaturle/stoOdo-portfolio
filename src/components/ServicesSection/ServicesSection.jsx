@@ -145,12 +145,12 @@ export default function ServicesSection() {
         <path d="M0,332 C260,312 520,326 760,330 S1180,310 1440,326 V360 H0Z" fill="#FBE7A8" />
       </svg>
 
-      <div className="services-badge-wrap">
+      {/* <div className="services-badge-wrap">
         <TimeBadge time="05:00 AM" label="DAWN" icon="sun" rotate="-2deg" />
-      </div>
+      </div> */}
 
       <div className="services-pixel-wrap">
-        <PixelVinit width={70} height={110} />
+        <PixelVinit width={70} height={110} waving />
       </div>
 
       <div className="services-sunflower-left">
@@ -163,14 +163,14 @@ export default function ServicesSection() {
 
       <div className="services-container">
         <div className="services-header">
-          <h2 className="services-heading" aria-label="Services and what they say">
+          <h2 className="services-heading" aria-label="Services and reviews">
             <CutoutLine words={cutoutData[6]} className="cutout-services" />
             <br />
             <CutoutLine words={cutoutData[7]} className="cutout-services" />
           </h2>
-          <div className="services-subtitle">
+          {/* <div className="services-subtitle">
             CREATIVE SERVICES · WHAT CLIENTS SAY ABOUT THE WORK
-          </div>
+          </div> */}
         </div>
 
         <div className="services-grid">

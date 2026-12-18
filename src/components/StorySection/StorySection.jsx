@@ -1,10 +1,72 @@
+import { useEffect, useRef, useState } from 'react';
 import TimeBadge from '../common/TimeBadge.jsx';
-import PixelVinit from '../common/PixelVinit.jsx';
+import StoryWalker from './StoryWalker.jsx';
 import CutoutLine from '../common/CutoutLine.jsx';
 import cutoutData from '../common/cutoutData.json';
 import './StorySection.css';
 
+function clamp01(val) {
+  return Math.max(0, Math.min(1, val));
+}
+
+function lineStyle(progress, start, end, extraTransform = '') {
+  const p = clamp01((progress - start) / (end - start));
+  const blur = ((1 - p) * 18).toFixed(2);
+  const y = ((1 - p) * 24).toFixed(2);
+  return {
+    opacity: p,
+    filter: `blur(${blur}px)`,
+    transform: `${extraTransform ? `${extraTransform} ` : ''}translateY(${y}px)`,
+  };
+}
+
 export default function StorySection() {
+  const headingRef = useRef(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      setScrollProgress(1);
+      return undefined;
+    }
+
+    let rafId = null;
+
+    const updateProgress = () => {
+      rafId = null;
+      const el = headingRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const startTop = vh * 0.95;
+      const endTop = vh * 0.28;
+      const next = clamp01((startTop - rect.top) / (startTop - endTop));
+      setScrollProgress(next);
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
   return (
     <section id="story" className="story-section">
       <svg
@@ -23,14 +85,49 @@ export default function StorySection() {
           fill="#D96A58"
         />
         <g transform="translate(180 60) scale(1.2)" fill="#FFF3D0" stroke="#17150F" strokeWidth="2.6" strokeLinejoin="round">
-          <path d="M0,40 C-4,20 22,12 34,24 C40,0 80,0 88,26 C112,18 130,40 112,48 L8,48 C2,48 0,44 0,40 Z" />
+          <path d="M0,40 C-4,20 22,12 34,24 C40,0 80,0 88,26 C112,18 130,40 112,48 L8,48 C2,48 0,44 0,40 Z" id="cloud" />
         </g>
         <g transform="translate(1010 120) scale(0.9)" fill="#FFF3D0" stroke="#17150F" strokeWidth="2.6" strokeLinejoin="round">
-          <path d="M0,40 C-4,20 22,12 34,24 C40,0 80,0 88,26 C112,18 130,40 112,48 L8,48 C2,48 0,44 0,40 Z" />
+          <path d="M0,40 C-4,20 22,12 34,24 C40,0 80,0 88,26 C112,18 130,40 112,48 L8,48 C2,48 0,44 0,40 Z" id="cloud1" />
         </g>
-        <path transform="translate(640 70) scale(1)" d="M0,0 Q8,-10 16,0 Q24,-10 32,0" fill="none" stroke="#17150F" strokeWidth="2.8" strokeLinecap="round" />
-        <path transform="translate(690 96) scale(0.8)" d="M0,0 Q8,-10 16,0 Q24,-10 32,0" fill="none" stroke="#17150F" strokeWidth="2.8" strokeLinecap="round" />
-        <path transform="translate(760 62) scale(0.7)" d="M0,0 Q8,-10 16,0 Q24,-10 32,0" fill="none" stroke="#17150F" strokeWidth="2.8" strokeLinecap="round" />
+        <g transform="translate(640 70) scale(1)">
+          <g className="story-bird story-bird--1">
+            <path d="M0,0 Q8,-10 16,0 Q24,-10 32,0" fill="none" stroke="#17150F" strokeWidth="2.8" strokeLinecap="round" id="bird">
+              <animate
+                attributeName="d"
+                dur="0.85s"
+                repeatCount="indefinite"
+                values="M0,0 Q8,-10 16,0 Q24,-10 32,0; M0,-9 Q8,-4 16,0 Q24,-4 32,-9; M0,0 Q8,-10 16,0 Q24,-10 32,0; M0,3 Q8,-10 16,0 Q24,-10 32,3; M0,0 Q8,-10 16,0 Q24,-10 32,0"
+              />
+            </path>
+          </g>
+        </g>
+        <g transform="translate(690 96) scale(0.8)">
+          <g className="story-bird story-bird--2">
+            <path d="M0,0 Q8,-10 16,0 Q24,-10 32,0" fill="none" stroke="#17150F" strokeWidth="2.8" strokeLinecap="round" id="bird1">
+              <animate
+                attributeName="d"
+                dur="0.95s"
+                begin="-0.3s"
+                repeatCount="indefinite"
+                values="M0,0 Q8,-10 16,0 Q24,-10 32,0; M0,-9 Q8,-4 16,0 Q24,-4 32,-9; M0,0 Q8,-10 16,0 Q24,-10 32,0; M0,3 Q8,-10 16,0 Q24,-10 32,3; M0,0 Q8,-10 16,0 Q24,-10 32,0"
+              />
+            </path>
+          </g>
+        </g>
+        <g transform="translate(760 62) scale(0.7)">
+          <g className="story-bird story-bird--3">
+            <path d="M0,0 Q8,-10 16,0 Q24,-10 32,0" fill="none" stroke="#17150F" strokeWidth="2.8" strokeLinecap="round" id="bird2">
+              <animate
+                attributeName="d"
+                dur="0.78s"
+                begin="-0.6s"
+                repeatCount="indefinite"
+                values="M0,0 Q8,-10 16,0 Q24,-10 32,0; M0,-9 Q8,-4 16,0 Q24,-4 32,-9; M0,0 Q8,-10 16,0 Q24,-10 32,0; M0,3 Q8,-10 16,0 Q24,-10 32,3; M0,0 Q8,-10 16,0 Q24,-10 32,0"
+              />
+            </path>
+          </g>
+        </g>
         <g>
           <line x1="328" y1="321" x2="309" y2="321" stroke="#FFF1B0" strokeWidth="6" strokeLinecap="round" />
           <line x1="330" y1="293" x2="310" y2="289" stroke="#FFF1B0" strokeWidth="6" strokeLinecap="round" />
@@ -113,13 +210,18 @@ export default function StorySection() {
         <TimeBadge time="06:00 PM" label="DUSK" icon="sun" rotate="-2deg" />
       </div>
 
-      <div className="story-pixel-wrap">
-        <PixelVinit width={70} height={110} />
-      </div>
+      <StoryWalker />
 
       <div className="story-content">
-        <h2 className="story-heading" aria-label="Work that speaks louder than words.">
-          <div className="story-line-top">
+        <h2
+          ref={headingRef}
+          className="story-heading"
+          aria-label="Work that speaks louder than words."
+        >
+          <div
+            className="story-line-top story-blur-reveal"
+            style={lineStyle(scrollProgress, 0, 0.55)}
+          >
             <CutoutLine
               words={cutoutData[2]}
               className="cutout-story-sm"
@@ -127,7 +229,10 @@ export default function StorySection() {
             />
           </div>
 
-          <div className="story-line-mid">
+          <div
+            className="story-line-mid story-blur-reveal"
+            style={lineStyle(scrollProgress, 0.15, 0.7)}
+          >
             <svg
               viewBox="0 0 80 70"
               className="story-wave"
@@ -159,7 +264,10 @@ export default function StorySection() {
             </svg>
           </div>
 
-          <div className="story-line-louder">
+          <div
+            className="story-line-louder story-blur-reveal"
+            style={lineStyle(scrollProgress, 0.3, 0.85, 'rotate(-2.5deg)')}
+          >
             <CutoutLine
               words={cutoutData[4]}
               className="cutout-story-lg"
@@ -168,7 +276,10 @@ export default function StorySection() {
           </div>
         </h2>
 
-        <div className="story-sub-row">
+        <div
+          className="story-sub-row story-blur-reveal"
+          style={lineStyle(scrollProgress, 0.45, 1)}
+        >
           <div className="story-than-words">
             than words.
             <div>

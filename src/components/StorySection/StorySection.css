@@ -39,9 +39,22 @@
 
 .story-pixel-wrap {
   position: absolute;
-  left: 68%;
+  left: 0;
   top: 226px;
+  width: 100%;
+  height: 110px;
   line-height: 0;
+  pointer-events: none;
+}
+
+.story-walker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  height: 110px;
+  transform-origin: center bottom;
+  will-change: transform;
 }
 
 .story-content {
@@ -105,6 +118,148 @@
 @media (min-width: 768px) {
   .story-than-words {
     font-size: 43.2px;
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(0px);
+  }
+  22% {
+    transform: translateX(-300px);
+  }
+  22.01% {
+    transform: translateX(1060px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes cloud1-drift {
+  0% {
+    transform: translateX(0px);
+  }
+  72% {
+    transform: translateX(-1280px);
+  }
+  72.01% {
+    transform: translateX(500px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+#cloud {
+  animation: cloud-drift 34s linear infinite;
+  will-change: transform;
+}
+
+#cloud1 {
+  animation: cloud1-drift 42s linear infinite;
+  will-change: transform;
+}
+
+
+
+@keyframes bird-fly-1 {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  23% {
+    transform: translate(-340px, -10px);
+  }
+  45.6% {
+    transform: translate(-680px, 4px);
+  }
+  45.61% {
+    transform: translate(810px, 4px);
+  }
+  73% {
+    transform: translate(405px, -8px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes bird-fly-2 {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  24% {
+    transform: translate(-450px, 8px);
+  }
+  48.9% {
+    transform: translate(-905px, -6px);
+  }
+  48.91% {
+    transform: translate(945px, -6px);
+  }
+  75% {
+    transform: translate(470px, 9px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes bird-fly-3 {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  27% {
+    transform: translate(-568px, -12px);
+  }
+  53.7% {
+    transform: translate(-1135px, 6px);
+  }
+  53.71% {
+    transform: translate(980px, 6px);
+  }
+  77% {
+    transform: translate(490px, -10px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+.story-bird--1 {
+  animation: bird-fly-1 22s linear infinite;
+  will-change: transform;
+}
+
+.story-bird--2 {
+  animation: bird-fly-2 26s linear infinite;
+  will-change: transform;
+}
+
+.story-bird--3 {
+  animation: bird-fly-3 29s linear infinite;
+  will-change: transform;
+}
+
+.story-blur-reveal {
+  will-change: opacity, filter, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cloud,
+  #cloud1,
+  .story-bird {
+    animation: none;
+  }
+
+  .story-blur-reveal {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .story-line-louder.story-blur-reveal {
+    transform: rotate(-2.5deg) !important;
   }
 }
 

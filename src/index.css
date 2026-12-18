@@ -95,3 +95,40 @@ a:hover {
   mix-blend-mode: multiply;
   opacity: 0.09;
 }
+
+@keyframes sunflower-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sunflower-spin {
+  transform-origin: center;
+  animation: sunflower-spin 20s linear infinite;
+  will-change: transform;
+}
+
+@keyframes pixel-hand-wave {
+  0%,
+  100% {
+    transform: rotate(-115deg);
+  }
+  50% {
+    transform: rotate(-145deg);
+  }
+}
+
+.pixel-vinit-wave-arm {
+  animation: pixel-hand-wave 0.75s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunflower-spin,
+  .pixel-vinit-wave-arm {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+import meImg from '../../../assets/me.JPEG';
 import TimeBadge from '../common/TimeBadge.jsx';
 import PixelVinit from '../common/PixelVinit.jsx';
 import Sunflower from '../common/Sunflower.jsx';
@@ -15,7 +16,7 @@ export default function AboutSection() {
   return (
     <section id="about" className="about-section">
       <div className="about-sun-decor">
-        <svg viewBox="-110 -110 220 220" className="about-sun-svg" aria-hidden="true">
+        {/* <svg viewBox="-110 -110 220 220" className="about-sun-svg" aria-hidden="true">
           <line x1="66.0" y1="1.0" x2="100.3" y2="1.5" stroke="#FFB300" strokeWidth="7" strokeLinecap="round" />
           <line x1="60.0" y1="27.4" x2="95.3" y2="43.5" stroke="#FFB300" strokeWidth="7" strokeLinecap="round" />
           <line x1="45.3" y1="48.0" x2="71.6" y2="75.8" stroke="#FFB300" strokeWidth="7" strokeLinecap="round" />
@@ -33,12 +34,12 @@ export default function AboutSection() {
           <line x1="45.0" y1="-48.3" x2="60.5" y2="-64.9" stroke="#FFB300" strokeWidth="7" strokeLinecap="round" />
           <line x1="62.3" y1="-21.7" x2="97.5" y2="-33.9" stroke="#FFB300" strokeWidth="7" strokeLinecap="round" />
           <circle r="54" fill="#FFD23F" stroke="#17150F" strokeWidth="3.4" />
-        </svg>
+        </svg> */}
       </div>
 
-      <div className="about-badge-wrap">
+      {/* <div className="about-badge-wrap">
         <TimeBadge time="12:00 PM" label="HIGH NOON" icon="sun" rotate="2deg" />
-      </div>
+      </div> */}
 
       <div className="about-sunflower-lg">
         <Sunflower variant={0} size={260} />
@@ -54,9 +55,9 @@ export default function AboutSection() {
             <div aria-hidden="true" className="about-tape about-tape--tl" />
             <div aria-hidden="true" className="about-tape about-tape--tr" />
             <div data-picture-slot="" className="about-photo-slot">
-              YOUR PHOTO
+              <img src={meImg} alt="Vinit, mid-build" className="about-photo-img" />
             </div>
-            <div className="about-polaroid-caption">me, mid-build</div>
+            <div className="about-polaroid-caption">Me, being aesthetic</div>
           </div>
 
           <div className="about-polaroid-pixel">
@@ -76,7 +77,7 @@ export default function AboutSection() {
           </div>
 
           <div className="about-formal-name">
-            (Vinit G. Ghaturle, if we&apos;re being formal)
+            (Devanshu Sarode, if we&apos;re being formal)
           </div>
 
           <p className="about-bio">

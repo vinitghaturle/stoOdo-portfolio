@@ -1,5 +1,5 @@
+import { useState } from 'react';
 import TimeBadge from '../common/TimeBadge.jsx';
-import PixelVinit from '../common/PixelVinit.jsx';
 import CutoutLine from '../common/CutoutLine.jsx';
 import cutoutData from '../common/cutoutData.json';
 import './WorkSection.css';
@@ -15,12 +15,29 @@ const PROJECTS = [
   { num: '01', frame: 'FRAME 01', code: '1A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
   { num: '02', frame: 'FRAME 02', code: '2A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
   { num: '03', frame: 'FRAME 03', code: '3A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
+  { num: '04', frame: 'FRAME 04', code: '4A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
+  { num: '05', frame: 'FRAME 05', code: '5A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
+  { num: '06', frame: 'FRAME 06', code: '6A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
 ];
 
+const CARD_STEP_PX = 590;
+
 export default function WorkSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % PROJECTS.length);
+  };
+
+  const counterText = `${String(activeIndex + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+
   return (
     <section id="work" className="work-section">
-      <svg
+      {/* <svg
         viewBox="0 0 1440 960"
         preserveAspectRatio="xMidYMin slice"
         className="work-stars"
@@ -52,9 +69,9 @@ export default function WorkSection() {
         <circle cx="384" cy="797" r="2.2" fill="#F9F5E8" />
         <path transform="translate(873 276)" d="M0,-12.438488161298341 Q0,0 12.438488161298341,0 Q0,0 0,12.438488161298341 Q0,0 -12.438488161298341,0 Q0,0 0,-12.438488161298341 Z" fill="#F9F5E8" />
         <circle cx="950" cy="413" r="2.5" fill="#F9F5E8" />
-      </svg>
+      </svg> */}
 
-      <svg
+      {/* <svg
         viewBox="0 0 340 340"
         className="work-web"
         fill="none"
@@ -85,15 +102,15 @@ export default function WorkSection() {
           />
           <path d="M3 3h1v1h-1zM5 3h1v1h-1z" fill="#FF5A3C" />
         </svg>
-      </div>
+      </div> */}
 
-      <svg viewBox="0 0 140 140" className="work-moon" aria-hidden="true">
+      {/* <svg viewBox="0 0 140 140" className="work-moon" aria-hidden="true">
         <circle cx="70" cy="70" r="60" fill="#FFF1B8" stroke="#17150F" strokeWidth="3.4" />
         <circle cx="50" cy="52" r="11" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
         <circle cx="88" cy="86" r="15" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
         <circle cx="92" cy="40" r="7" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
         <circle cx="46" cy="96" r="6" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
-      </svg>
+      </svg> */}
 
       <div className="work-container">
         <div className="work-badge-row">
@@ -124,11 +141,12 @@ export default function WorkSection() {
             />
           </h2>
           <div className="work-controls">
-            <span className="work-counter">01 / 06</span>
+            <span className="work-counter">{counterText}</span>
             <button
               type="button"
               aria-label="Previous project"
               className="work-nav-btn work-nav-btn--prev"
+              onClick={handlePrev}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -148,6 +166,7 @@ export default function WorkSection() {
               type="button"
               aria-label="Next project"
               className="work-nav-btn work-nav-btn--next"
+              onClick={handleNext}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -181,38 +200,34 @@ export default function WorkSection() {
           </svg>
 
           <div className="work-cards">
-            {PROJECTS.map((project) => (
-              <div key={project.num} className="work-card">
-                <div className="work-pin" />
-                <div className="work-film-frame">
-                  <div className="work-film-perfs" />
-                  <div className="work-thumb-wrap">
-                    <div data-picture-slot="" className="work-thumb-slot">
-                      DROP THUMBNAIL
+            <div
+              className="work-cards-track"
+              style={{ transform: `translateX(-${activeIndex * CARD_STEP_PX}px)` }}
+            >
+              {PROJECTS.map((project) => (
+                <div key={project.num} className="work-card">
+                  <div className="work-pin" />
+                  <div className="work-film-frame">
+                    <div className="work-film-perfs" />
+                    <div className="work-thumb-wrap">
+                      <div data-picture-slot="" className="work-thumb-slot">
+                        DROP THUMBNAIL
+                      </div>
                     </div>
+                    <div className="work-film-meta">
+                      <span>{project.frame}</span>
+                      <span>{project.code}</span>
+                    </div>
+                    <div className="work-film-perfs" />
                   </div>
-                  <div className="work-film-meta">
-                    <span>{project.frame}</span>
-                    <span>{project.code}</span>
+                  <div className="work-project-title">{project.title}</div>
+                  <div className="work-project-category">
+                    {project.num} — {project.category}
                   </div>
-                  <div className="work-film-perfs" />
                 </div>
-                <div className="work-project-title">{project.title}</div>
-                <div className="work-project-category">
-                  {project.num} — {project.category}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div className="work-ruler">
-          <div aria-hidden="true" className="work-ruler-ticks" />
-          <div aria-hidden="true" className="work-ruler-needle" />
-          <div className="work-ruler-pixel">
-            <PixelVinit width={42} height={66} />
-          </div>
-          <div className="work-ruler-here">you are here</div>
         </div>
       </div>
     </section>
