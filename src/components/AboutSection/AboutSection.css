@@ -3,7 +3,7 @@
   background: #F0D98F;
   overflow: hidden;
   min-height: max(100vh, 800px);
-  width: 100vw;
+  width: 100%;
 }
 
 .about-sun-decor {

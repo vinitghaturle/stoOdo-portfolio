@@ -7,11 +7,11 @@ export default function HeroSvg() {
         display: 'block',
         width: '100%',
         height: '44px',
-        background: '#F9F5E8',
-        marginTop: '-1px',
+        marginTop: '-44px',
         marginBottom: '-1px',
         position: 'relative',
-        zIndex: 2,
+        zIndex: 5,
+        pointerEvents: 'none',
       }}
       aria-hidden="true"
     >

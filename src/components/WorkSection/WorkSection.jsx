@@ -119,7 +119,7 @@ export default function WorkSection() {
           <h2 className="work-heading" aria-label="Selected projects">
             <CutoutLine
               words={cutoutData[5]}
-              fontSize="clamp(34px, 4vw, 58px)"
+              className="cutout-work"
               shadowColor="#2B3DB0"
             />
           </h2>

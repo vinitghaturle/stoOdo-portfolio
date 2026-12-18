@@ -7,11 +7,11 @@ export default function WorkSvg() {
         display: 'block',
         width: '100%',
         height: '40px',
-        background: '#12154A',
-        marginTop: '-1px',
+        marginTop: '-40px',
         marginBottom: '-1px',
         position: 'relative',
-        zIndex: 2,
+        zIndex: 5,
+        pointerEvents: 'none',
       }}
       aria-hidden="true"
     >

@@ -1,49 +1,89 @@
-.hero-section {
+.hero {
   position: relative;
-  background: #F9F5E8;
-  line-height: 0;
-  min-height: 100vh;
-  width: 100vw;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.hero-title {
-  margin: 0;
-  line-height: 0;
+/*
+ * Lock the stage to bg.svg's native 2720x1530 aspect ratio while always
+ * covering 100vw x 100vh, so char.png stays aligned to bg.svg at any size.
+ */
+.hero-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(100vh * 2720 / 1530));
+  height: max(100%, calc(100vw * 1530 / 2720));
+  transform: translate(-50%, -50%);
 }
 
-.hero-image {
+.hero-bg {
+  margin-top: 2%;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1920 / 856;
+  height: 100%;
+  user-select: none;
 }
 
-.hero-badge-wrap {
+/* Infinite sunflower rotation around each element's own center */
+#sunflower,
+#sunflower2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunflower-spin 20s linear infinite;
+  will-change: transform;
+}
+
+#sunflower2 {
+  animation-duration: 24s;
+}
+
+@keyframes sunflower-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Per-letter magnetic stretch & jelly inertia targets */
+#p,
+#O3,
+#R,
+#T,
+#F,
+#O1,
+#L,
+#O2_2,
+#O2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+  cursor: pointer;
+}
+
+/*
+ * Coordinates from the 2720x1530 artboard: x=806, y=289, width=941, height=1254.
+ * Scaled down by 5% (0.95) around its own center to stay anchored in place.
+ */
+.hero-character {
   position: absolute;
-  left: 2.5%;
-  bottom: 9%;
-  line-height: 1;
+  left: calc(806 / 2720 * 100%);
+  top: calc(289 / 1530 * 100%);
+  width: calc(941 / 2720 * 100%);
+  height: calc(1254 / 1530 * 100%);
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  transform-origin: center center;
+  transform: scale(0.95);
 }
 
-.hero-scroll-hint {
-  position: absolute;
-  right: 3%;
-  bottom: 7%;
-  line-height: 1;
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  font-family: 'Gochi Hand', cursive;
-  font-size: 26px;
-  color: #5B3A14;
-  transform: rotate(-2deg);
-}
-
-.hero-scroll-arrow {
-  width: 84px;
-  height: 48px;
-  transform: rotate(80deg);
+@media (prefers-reduced-motion: reduce) {
+  #sunflower,
+  #sunflower2 {
+    animation: none;
+  }
 }

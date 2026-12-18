@@ -1,17 +1,88 @@
-body {
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
   margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #F9F5E8;
 }
 
 a:hover {
   opacity: 0.8;
 }
 
-.portfolio-root {
+.portfolio-viewport {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.portfolio-root,
+.portfolio-canvas {
   position: relative;
   width: 100%;
   overflow: hidden;
   background: #F9F5E8;
   font-family: Karla, sans-serif;
+}
+
+.cutout-about {
+  font-size: clamp(56px, 7vw, 100px);
+}
+
+.cutout-story-sm {
+  font-size: clamp(44px, 6vw, 86px);
+}
+
+.cutout-story-lg {
+  font-size: clamp(80px, 14vw, 206px);
+}
+
+.cutout-work {
+  font-size: clamp(34px, 4vw, 58px);
+}
+
+.cutout-services {
+  font-size: clamp(44px, 6vw, 84px);
+}
+
+.cutout-contact {
+  font-size: clamp(46px, 6.2vw, 88px);
+}
+
+@media (min-width: 768px) {
+  .portfolio-canvas {
+    position: relative;
+    width: 1440px;
+    margin: 0;
+    overflow: hidden;
+    transform-origin: top left;
+  }
+
+  .cutout-about {
+    font-size: 100px;
+  }
+
+  .cutout-story-sm {
+    font-size: 86px;
+  }
+
+  .cutout-story-lg {
+    font-size: 201.6px;
+  }
+
+  .cutout-work {
+    font-size: 57.6px;
+  }
+
+  .cutout-services {
+    font-size: 84px;
+  }
+
+  .cutout-contact {
+    font-size: 88px;
+  }
 }
 
 .grain-overlay {

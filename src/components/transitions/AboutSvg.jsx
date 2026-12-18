@@ -7,11 +7,11 @@ export default function AboutSvg() {
         display: 'block',
         width: '100%',
         height: '46px',
-        background: '#F0D98F',
-        marginTop: '-1px',
+        marginTop: '-46px',
         marginBottom: '-1px',
         position: 'relative',
-        zIndex: 2,
+        zIndex: 5,
+        pointerEvents: 'none',
       }}
       aria-hidden="true"
     >

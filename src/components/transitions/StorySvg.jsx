@@ -7,11 +7,11 @@ export default function StorySvg() {
         display: 'block',
         width: '100%',
         height: '40px',
-        background: '#1A1E5E',
-        marginTop: '-1px',
+        marginTop: '-40px',
         marginBottom: '-1px',
         position: 'relative',
-        zIndex: 2,
+        zIndex: 5,
+        pointerEvents: 'none',
       }}
       aria-hidden="true"
     >

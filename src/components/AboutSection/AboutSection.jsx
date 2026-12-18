@@ -70,9 +70,9 @@ export default function AboutSection() {
 
         <div className="about-content">
           <div className="about-heading">
-            <CutoutLine words={cutoutData[0]} fontSize="clamp(56px, 7vw, 100px)" />
+            <CutoutLine words={cutoutData[0]} className="cutout-about" />
             <br />
-            <CutoutLine words={cutoutData[1]} fontSize="clamp(56px, 7vw, 100px)" />
+            <CutoutLine words={cutoutData[1]} className="cutout-about" />
           </div>
 
           <div className="about-formal-name">

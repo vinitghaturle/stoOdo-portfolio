@@ -3,7 +3,7 @@
   background: #1A1E5E;
   overflow: hidden;
   min-height: max(100vh, 1010px);
-  width: 100vw;
+  width: 100%;
 }
 
 .story-dusk-sky {
@@ -100,6 +100,12 @@
   font-size: clamp(28px, 3vw, 44px);
   color: #F9F5E8;
   transform: rotate(2deg);
+}
+
+@media (min-width: 768px) {
+  .story-than-words {
+    font-size: 43.2px;
+  }
 }
 
 .story-squiggle {

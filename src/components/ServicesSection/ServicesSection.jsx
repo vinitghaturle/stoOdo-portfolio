@@ -164,9 +164,9 @@ export default function ServicesSection() {
       <div className="services-container">
         <div className="services-header">
           <h2 className="services-heading" aria-label="Services and what they say">
-            <CutoutLine words={cutoutData[6]} fontSize="clamp(44px, 6vw, 84px)" />
+            <CutoutLine words={cutoutData[6]} className="cutout-services" />
             <br />
-            <CutoutLine words={cutoutData[7]} fontSize="clamp(44px, 6vw, 84px)" />
+            <CutoutLine words={cutoutData[7]} className="cutout-services" />
           </h2>
           <div className="services-subtitle">
             CREATIVE SERVICES · WHAT CLIENTS SAY ABOUT THE WORK

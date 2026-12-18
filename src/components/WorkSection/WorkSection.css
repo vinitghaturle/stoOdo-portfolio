@@ -3,7 +3,7 @@
   background: #12154A;
   overflow: hidden;
   min-height: max(100vh, 960px);
-  width: 100vw;
+  width: 100%;
 }
 
 .work-stars {

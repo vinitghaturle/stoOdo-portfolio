@@ -122,7 +122,7 @@ export default function StorySection() {
           <div className="story-line-top">
             <CutoutLine
               words={cutoutData[2]}
-              fontSize="clamp(44px, 6vw, 86px)"
+              className="cutout-story-sm"
               shadowColor="#2B3DB0"
             />
           </div>
@@ -142,7 +142,7 @@ export default function StorySection() {
             </svg>
             <CutoutLine
               words={cutoutData[3]}
-              fontSize="clamp(44px, 6vw, 86px)"
+              className="cutout-story-sm"
               shadowColor="#E0561E"
             />
             <svg
@@ -162,7 +162,7 @@ export default function StorySection() {
           <div className="story-line-louder">
             <CutoutLine
               words={cutoutData[4]}
-              fontSize="clamp(80px, 14vw, 206px)"
+              className="cutout-story-lg"
               shadowColor="#2B3DB0"
             />
           </div>
