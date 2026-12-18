@@ -2,7 +2,8 @@
   position: relative;
   background: #F0D98F;
   overflow: hidden;
-  min-height: 800px;
+  min-height: max(100vh, 800px);
+  width: 100vw;
 }
 
 .about-sun-decor {
@@ -233,14 +234,4 @@
   width: 84px;
   height: 48px;
   transform: rotate(70deg);
-}
-
-.about-torn-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 46px;
-  display: block;
 }

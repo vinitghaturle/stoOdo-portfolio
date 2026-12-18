@@ -2,7 +2,8 @@
   position: relative;
   background: #12154A;
   overflow: hidden;
-  min-height: 960px;
+  min-height: max(100vh, 960px);
+  width: 100vw;
 }
 
 .work-stars {
@@ -300,14 +301,4 @@
   font-size: 22px;
   color: #F9F5E8;
   white-space: nowrap;
-}
-
-.work-torn-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 40px;
-  display: block;
 }
