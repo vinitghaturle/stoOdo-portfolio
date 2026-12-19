@@ -5,6 +5,14 @@ import CutoutLine from '../common/CutoutLine.jsx';
 import cutoutData from '../common/cutoutData.json';
 import './ContactSection.css';
 
+const SOCIAL_LINKS = [
+  { label: 'Instagram', href: 'https://instagram.com/' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/' },
+  { label: 'X (Twitter)', href: 'https://x.com/' },
+  { label: 'YouTube', href: 'https://youtube.com/' },
+  { label: 'Email', href: 'mailto:hello@stoodo.com' },
+];
+
 export default function ContactSection() {
   return (
     <section id="contact" className="contact-section">
@@ -118,38 +126,21 @@ export default function ContactSection() {
         </form>
       </div>
 
-      <footer className="contact-footer">
-        <div className="contact-footer-row">
-          <a href="#top" className="contact-top-link">
-            and then it&apos;s sunrise again, back to the top{' '}
-            <svg
-              viewBox="0 0 120 70"
-              className="contact-top-arrow"
-              fill="none"
-              stroke="#2B3DB0"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+      <div className="contact-socials-bar">
+        <nav className="contact-socials-grid" aria-label="Social links">
+          {SOCIAL_LINKS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target={item.href.startsWith('http') ? '_blank' : undefined}
+              rel={item.href.startsWith('http') ? 'noreferrer noopener' : undefined}
+              className="contact-social-btn"
             >
-              <path d="M6,56 C30,10 80,8 108,30" />
-              <path d="M96,16 L110,31 L92,38" />
-            </svg>
-          </a>
-          <div className="contact-socials">
-            <a href="#" className="contact-social-link">
-              GITHUB
+              {item.label}
             </a>
-            <a href="#" className="contact-social-link">
-              LINKEDIN
-            </a>
-            <a href="#" className="contact-social-link">
-              EMAIL
-            </a>
-          </div>
-        </div>
-        <div className="contact-copyright">© 2026 VINIT G. GHATURLE · NAGPUR, INDIA</div>
-      </footer>
+          ))}
+        </nav>
+      </div>
     </section>
   );
 }

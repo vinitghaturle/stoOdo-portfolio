@@ -183,7 +183,8 @@
   margin-bottom: 18px;
 }
 
-.about-bio {
+.about-bio,
+.scrambled-text.about-bio {
   margin: 0 0 26px;
   font-family: Karla, sans-serif;
   font-size: 19px;
@@ -191,6 +192,10 @@
   color: #2A1D0B;
   max-width: 540px;
   text-wrap: pretty;
+}
+
+.scrambled-text.about-bio p {
+  margin: 0;
 }
 
 .about-tags {

@@ -1,9 +1,7 @@
-import sunflowerSvg from '../../../sunflower.svg';
-
 export default function Sunflower({ size = 150 }) {
   return (
     <img
-      src={sunflowerSvg}
+      src="https://assets-stoodo.campuszoneghrce.workers.dev/sunflower.svg"
       alt=""
       aria-hidden="true"
       className="sunflower-spin"

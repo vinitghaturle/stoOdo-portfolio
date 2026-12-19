@@ -18,9 +18,10 @@
 .story-stars {
   position: absolute;
   left: 0;
-  top: 0;
-  width: 100%;
-  height: 1010px;
+  right: 0;
+  top: 400px;
+  bottom: 0;
+  pointer-events: none;
 }
 
 .story-crescent {

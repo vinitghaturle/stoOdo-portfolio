@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import TimeBadge from '../common/TimeBadge.jsx';
+import StarSection from '../common/StarSection.jsx';
 import StoryWalker from './StoryWalker.jsx';
 import CutoutLine from '../common/CutoutLine.jsx';
 import cutoutData from '../common/cutoutData.json';
@@ -153,52 +154,9 @@ export default function StorySection() {
         <path d="M0,372 C240,346 520,366 760,368 S1180,344 1440,366 V400 H0Z" fill="#1A1E5E" />
       </svg>
 
-      <svg
-        viewBox="0 0 1440 1010"
-        preserveAspectRatio="xMidYMin slice"
-        className="story-stars"
-        aria-hidden="true"
-      >
-        <circle cx="874" cy="614" r="2.2" fill="#F9F5E8" />
-        <path transform="translate(69 680)" d="M0,-8.381438779380236 Q0,0 8.381438779380236,0 Q0,0 0,8.381438779380236 Q0,0 -8.381438779380236,0 Q0,0 0,-8.381438779380236 Z" fill="#F9F5E8" />
-        <circle cx="282" cy="684" r="1.5" fill="#F9F5E8" />
-        <circle cx="295" cy="498" r="1.6" fill="#F9F5E8" />
-        <path transform="translate(135 662)" d="M0,-14.856674415313911 Q0,0 14.856674415313911,0 Q0,0 0,14.856674415313911 Q0,0 -14.856674415313911,0 Q0,0 0,-14.856674415313911 Z" fill="#F9F5E8" />
-        <path transform="translate(161 802)" d="M0,-7.634649033359343 Q0,0 7.634649033359343,0 Q0,0 0,7.634649033359343 Q0,0 -7.634649033359343,0 Q0,0 0,-7.634649033359343 Z" fill="#F9F5E8" />
-        <path transform="translate(108 739)" d="M0,-14.792155468706607 Q0,0 14.792155468706607,0 Q0,0 0,14.792155468706607 Q0,0 -14.792155468706607,0 Q0,0 0,-14.792155468706607 Z" fill="#F9F5E8" />
-        <path transform="translate(682 502)" d="M0,-13.148086357346553 Q0,0 13.148086357346553,0 Q0,0 0,13.148086357346553 Q0,0 -13.148086357346553,0 Q0,0 0,-13.148086357346553 Z" fill="#FFD23F" />
-        <circle cx="84" cy="594" r="2.6" fill="#F9F5E8" />
-        <circle cx="985" cy="586" r="1.8" fill="#F9F5E8" />
-        <path transform="translate(1293 476)" d="M0,-13.0060816654848 Q0,0 13.0060816654848,0 Q0,0 0,13.0060816654848 Q0,0 -13.0060816654848,0 Q0,0 0,-13.0060816654848 Z" fill="#F9F5E8" />
-        <circle cx="1073" cy="681" r="1.4" fill="#F9F5E8" />
-        <circle cx="187" cy="474" r="2.0" fill="#F9F5E8" />
-        <circle cx="1352" cy="438" r="2.0" fill="#F9F5E8" />
-        <path transform="translate(1013 620)" d="M0,-10.916163117074394 Q0,0 10.916163117074394,0 Q0,0 0,10.916163117074394 Q0,0 -10.916163117074394,0 Q0,0 0,-10.916163117074394 Z" fill="#FFD23F" />
-        <circle cx="437" cy="635" r="1.9" fill="#F9F5E8" />
-        <circle cx="128" cy="525" r="1.6" fill="#F9F5E8" />
-        <path transform="translate(734 475)" d="M0,-13.232417906830591 Q0,0 13.232417906830591,0 Q0,0 0,13.232417906830591 Q0,0 -13.232417906830591,0 Q0,0 0,-13.232417906830591 Z" fill="#FFD23F" />
-        <path transform="translate(704 582)" d="M0,-13.147051417961741 Q0,0 13.147051417961741,0 Q0,0 0,13.147051417961741 Q0,0 -13.147051417961741,0 Q0,0 0,-13.147051417961741 Z" fill="#FFD23F" />
-        <path transform="translate(476 866)" d="M0,-13.20695717817869 Q0,0 13.20695717817869,0 Q0,0 0,13.20695717817869 Q0,0 -13.20695717817869,0 Q0,0 0,-13.20695717817869 Z" fill="#F9F5E8" />
-        <path transform="translate(690 807)" d="M0,-13.249498823611289 Q0,0 13.249498823611289,0 Q0,0 0,13.249498823611289 Q0,0 -13.249498823611289,0 Q0,0 0,-13.249498823611289 Z" fill="#F9F5E8" />
-        <path transform="translate(552 717)" d="M0,-11.494865348544739 Q0,0 11.494865348544739,0 Q0,0 0,11.494865348544739 Q0,0 -11.494865348544739,0 Q0,0 0,-11.494865348544739 Z" fill="#F9F5E8" />
-        <circle cx="230" cy="653" r="2.3" fill="#F9F5E8" />
-        <path transform="translate(843 454)" d="M0,-12.416800533518634 Q0,0 12.416800533518634,0 Q0,0 0,12.416800533518634 Q0,0 -12.416800533518634,0 Q0,0 0,-12.416800533518634 Z" fill="#FFD23F" />
-        <path transform="translate(839 441)" d="M0,-13.585391350259163 Q0,0 13.585391350259163,0 Q0,0 0,13.585391350259163 Q0,0 -13.585391350259163,0 Q0,0 0,-13.585391350259163 Z" fill="#FFD23F" />
-        <path transform="translate(113 510)" d="M0,-11.991716777258723 Q0,0 11.991716777258723,0 Q0,0 0,11.991716777258723 Q0,0 -11.991716777258723,0 Q0,0 0,-11.991716777258723 Z" fill="#F9F5E8" />
-        <path transform="translate(139 473)" d="M0,-11.961422070077049 Q0,0 11.961422070077049,0 Q0,0 0,11.961422070077049 Q0,0 -11.961422070077049,0 Q0,0 0,-11.961422070077049 Z" fill="#F9F5E8" />
-        <path transform="translate(235 454)" d="M0,-14.849684091396018 Q0,0 14.849684091396018,0 Q0,0 0,14.849684091396018 Q0,0 -14.849684091396018,0 Q0,0 0,-14.849684091396018 Z" fill="#F9F5E8" />
-        <path transform="translate(904 839)" d="M0,-11.342854731771057 Q0,0 11.342854731771057,0 Q0,0 0,11.342854731771057 Q0,0 -11.342854731771057,0 Q0,0 0,-11.342854731771057 Z" fill="#F9F5E8" />
-        <circle cx="1397" cy="465" r="2.3" fill="#F9F5E8" />
-        <circle cx="1092" cy="609" r="2.0" fill="#F9F5E8" />
-        <circle cx="1327" cy="525" r="2.2" fill="#F9F5E8" />
-        <path transform="translate(322 660)" d="M0,-14.952595272498774 Q0,0 14.952595272498774,0 Q0,0 0,14.952595272498774 Q0,0 -14.952595272498774,0 Q0,0 0,-14.952595272498774 Z" fill="#FFD23F" />
-        <path transform="translate(294 643)" d="M0,-13.279464819589208 Q0,0 13.279464819589208,0 Q0,0 0,13.279464819589208 Q0,0 -13.279464819589208,0 Q0,0 0,-13.279464819589208 Z" fill="#FFD23F" />
-        <path transform="translate(955 482)" d="M0,-11.214365598847465 Q0,0 11.214365598847465,0 Q0,0 0,11.214365598847465 Q0,0 -11.214365598847465,0 Q0,0 0,-11.214365598847465 Z" fill="#F9F5E8" />
-        <path transform="translate(692 741)" d="M0,-9.232491391257696 Q0,0 9.232491391257696,0 Q0,0 0,9.232491391257696 Q0,0 -9.232491391257696,0 Q0,0 0,-9.232491391257696 Z" fill="#FFD23F" />
-        <path transform="translate(749 568)" d="M0,-12.53004797697452 Q0,0 12.53004797697452,0 Q0,0 0,12.53004797697452 Q0,0 -12.53004797697452,0 Q0,0 0,-12.53004797697452 Z" fill="#F9F5E8" />
-        <path transform="translate(1141 831)" d="M0,-10.781917541631586 Q0,0 10.781917541631586,0 Q0,0 0,10.781917541631586 Q0,0 -10.781917541631586,0 Q0,0 0,-10.781917541631586 Z" fill="#F9F5E8" />
-        <path transform="translate(623 716)" d="M0,-7.193507252172424 Q0,0 7.193507252172424,0 Q0,0 0,7.193507252172424 Q0,0 -7.193507252172424,0 Q0,0 0,-7.193507252172424 Z" fill="#F9F5E8" />
-      </svg>
+      <div className="story-stars" aria-hidden="true">
+        <StarSection height="100%" />
+      </div>
 
       <svg viewBox="0 0 120 120" className="story-crescent" aria-hidden="true">
         <circle cx="60" cy="60" r="46" fill="#FFE27A" stroke="#17150F" strokeWidth="3.2" />
@@ -206,9 +164,9 @@ export default function StorySection() {
         <path d="M82,8 A52,52 0 0 0 82,112" fill="none" stroke="#17150F" strokeWidth="0" />
       </svg>
 
-      <div className="story-badge-wrap">
+      {/* <div className="story-badge-wrap">
         <TimeBadge time="06:00 PM" label="DUSK" icon="sun" rotate="-2deg" />
-      </div>
+      </div> */}
 
       <StoryWalker />
 

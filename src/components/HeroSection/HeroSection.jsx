@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import charImg from "../../../assets/char.png";
-import moveGif from "../../../assets/move.gif";
 import "./HeroSection.css";
+
+const HERO_CHAR_IMG = "https://assets-stoodo.campuszoneghrce.workers.dev/char.png";
+const HERO_MOVE_GIF = "https://assets-stoodo.campuszoneghrce.workers.dev/move.gif";
 
 const LETTER_IDS = ["p", "O3", "R", "T", "F", "O1", "L", "O2_2", "O2"];
 const STIFFNESS = 260;
@@ -30,7 +31,7 @@ export default function HeroSection() {
   // Preload move.gif so the hover transition has no delay.
   useEffect(() => {
     const preloaded = new Image();
-    preloaded.src = moveGif;
+    preloaded.src = HERO_MOVE_GIF;
   }, []);
 
   // Per-letter magnetic stretch and jelly inertia effect
@@ -646,7 +647,7 @@ export default function HeroSection() {
         <img
           id="hero-character"
           className="hero-character"
-          src={isHovered ? moveGif : charImg}
+          src={isHovered ? HERO_MOVE_GIF : HERO_CHAR_IMG}
           alt="Character"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}

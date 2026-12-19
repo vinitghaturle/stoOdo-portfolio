@@ -1,0 +1,49 @@
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #F9F5E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+  opacity: 1;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader-overlay--revealing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader-svg-wrap {
+  width: 100vw;
+  transform-origin: center center;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease;
+  will-change: transform, opacity;
+}
+
+.preloader-overlay--revealing .preloader-svg-wrap {
+  transform: scale(1.35);
+  opacity: 0;
+}
+
+.preloader-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preloader-mask-rect {
+  transform: translateX(0px);
+  transition: transform 1.65s cubic-bezier(0.35, 0, 0.25, 1);
+  will-change: transform;
+}
+
+.preloader-overlay--drawing .preloader-mask-rect,
+.preloader-overlay--revealing .preloader-mask-rect {
+  transform: translateX(3000px);
+}

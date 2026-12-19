@@ -1,9 +1,25 @@
-node_modules
-dist
-_runtime
+# Dependencies & build output
+node_modules/
+dist/
 
-info.md 
+# CDN-hosted & duplicate local media folders
+assets/
+public/
 
-reuse
+# Design export / reference / scratch files
+_runtime/
+reuse/
 Main.dc.html
+canvas.json
+info.md
+footer.svg
+footer1.webp
+sign.svg
+sunflower.svg
 
+# Logs, env & OS files
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

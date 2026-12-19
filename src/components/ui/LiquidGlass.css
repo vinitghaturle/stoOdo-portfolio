@@ -1,0 +1,24 @@
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 8px 32px rgba(28, 25, 23, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset;
+}
+
+.liquid-glass--simple {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.liquid-glass--opaque {
+  background-color: #ffffff;
+}
+
+.liquid-glass__filter-host {
+  pointer-events: none;
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}

@@ -1,15 +1,15 @@
-import meImg from '../../../assets/me.JPEG';
 import TimeBadge from '../common/TimeBadge.jsx';
 import PixelVinit from '../common/PixelVinit.jsx';
 import Sunflower from '../common/Sunflower.jsx';
 import CutoutLine from '../common/CutoutLine.jsx';
+import ScrambledText from '../ui/ScrambledText.jsx';
 import cutoutData from '../common/cutoutData.json';
 import './AboutSection.css';
 
 const TAGS = [
   { label: 'NAGPUR, INDIA', rotate: '-2deg' },
   { label: 'B.TECH DATA SCIENCE · 2028', rotate: '1.5deg' },
-  { label: 'OPEN TO SDE INTERNSHIPS', rotate: '-1deg' },
+  { label: 'Freelance Video Editor', rotate: '-1deg' },
 ];
 
 export default function AboutSection() {
@@ -55,7 +55,11 @@ export default function AboutSection() {
             <div aria-hidden="true" className="about-tape about-tape--tl" />
             <div aria-hidden="true" className="about-tape about-tape--tr" />
             <div data-picture-slot="" className="about-photo-slot">
-              <img src={meImg} alt="Vinit, mid-build" className="about-photo-img" />
+              <img
+                src="https://assets-stoodo.campuszoneghrce.workers.dev/me.JPEG"
+                alt="Vinit, mid-build"
+                className="about-photo-img"
+              />
             </div>
             <div className="about-polaroid-caption">Me, being aesthetic</div>
           </div>
@@ -80,11 +84,15 @@ export default function AboutSection() {
             (Devanshu Sarode, if we&apos;re being formal)
           </div>
 
-          <p className="about-bio">
-            I&apos;m a Data Science student at GHRCE in Nagpur who builds for the web and
-            keeps one foot in pixel art. I organize GDGoC GHRCE, lead tech for Nexus
-            GHRCE, and I&apos;m looking for SDE internships where I can ship real things.
-          </p>
+          <ScrambledText
+            className="about-bio"
+            radius={30}
+            duration={1.2}
+            speed={0.5}
+            scrambleChars=".:"
+          >
+            Video Editor &amp; Creative Technologist | B.Tech Data Science @ GHRCE Nagpur. Blending sharp editing, motion, and aesthetics to tell stories that stick. Organizer at GDGoC GHRCE. Available for freelance editing and creative collaborations.
+          </ScrambledText>
 
           <div className="about-tags">
             {TAGS.map((tag) => (

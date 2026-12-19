@@ -1,0 +1,96 @@
+.site-footer {
+  /* ===== Footer Positioning Controls (Desktop) ===== */
+  --footer-links-top-space: 46px;
+  --footer-links-bottom-space: 28px;
+  --footer-svg-offset-top: 12px;
+  --footer-svg-height: 500px; 
+  --footer-svg-offset-bottom: 0px;
+
+  position: relative;
+  width: 100%;
+  background: #F9F5E8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer-top {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--footer-links-top-space) 60px var(--footer-links-bottom-space);
+  box-sizing: border-box;
+}
+
+.site-footer-row {
+  border-top: 3px dashed #17150F;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 26px;
+  color: #2B3DB0;
+  text-decoration: none;
+}
+
+.site-footer-top-arrow {
+  width: 74px;
+  height: 42px;
+  transform: rotate(-80deg);
+}
+
+.site-footer-mini-socials {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-family: Silkscreen, monospace;
+  font-size: 13px;
+}
+
+.site-footer-mini-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #2B3DB0;
+}
+
+.site-footer-copyright {
+  margin-top: 6px;
+  font-family: Silkscreen, monospace;
+  font-size: 11px;
+  color: #5B3A14;
+}
+
+.site-footer-art {
+  display: block;
+  width: 100%;
+  height: var(--footer-svg-height);
+  margin-top: var(--footer-svg-offset-top);
+  margin-bottom: var(--footer-svg-offset-bottom);
+  object-fit: cover;
+  object-position: top center;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    --footer-links-top-space: 88px;
+    --footer-links-bottom-space: 20px;
+    --footer-svg-height: 220px;
+  }
+
+  .site-footer-top {
+    padding: var(--footer-links-top-space) 20px var(--footer-links-bottom-space);
+  }
+}

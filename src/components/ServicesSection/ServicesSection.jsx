@@ -7,54 +7,51 @@ import './ServicesSection.css';
 
 const SERVICES = [
   {
-    title: ['WEB', 'DEVELOPMENT'],
+    title: ['LONG-FORM', 'EDITING'],
     rotate: '-0.8deg',
-    desc: 'Full-stack development, creative frontend, and responsive portfolio websites built with modern code.',
-    tags: ['REACT', 'NEXT.JS', 'CREATIVE CODING'],
+    desc: 'Story-driven YouTube videos, documentaries, and brand films cut for retention and emotional flow.',
+    tags: ['PREMIERE PRO', 'STORYTELLING', 'PACING'],
     icon: (
       <svg viewBox="0 0 40 40" style={{ width: '44px', height: '44px' }} aria-hidden="true">
-        <rect x="3" y="6" width="34" height="28" rx="4" fill="#FFB300" stroke="#17150F" strokeWidth="2.6" />
-        <g fill="none" stroke="#17150F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M15 15 L9 20 L15 25 M25 15 L31 20 L25 25 M22 13 L18 27" />
-        </g>
+        <rect x="3" y="7" width="34" height="26" rx="4" fill="#FFB300" stroke="#17150F" strokeWidth="2.6" />
+        <polygon points="16,14 27,20 16,26" fill="#17150F" stroke="#17150F" strokeWidth="1.6" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    title: ['UI/UX &', 'WEB DESIGN'],
+    title: ['SHORT-FORM', '& REELS'],
     rotate: '0.7deg',
-    desc: 'Intuitive user interfaces, wireframes, and distinctive visual hierarchies that convert.',
-    tags: ['FIGMA', 'WIREFRAMING', 'PROTOTYPING'],
+    desc: 'Scroll-stopping Reels, Shorts, and TikToks with punchy hooks, kinetic captions, and tight rhythm.',
+    tags: ['REELS', 'SHORTS', 'HOOKS'],
     icon: (
       <svg viewBox="0 0 40 40" style={{ width: '44px', height: '44px' }} aria-hidden="true">
-        <rect x="3" y="6" width="34" height="28" rx="4" fill="#CFD6FF" stroke="#17150F" strokeWidth="2.6" />
-        <path d="M3 14 H37" fill="none" stroke="#17150F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="8" cy="10" r="1.4" fill="#17150F" />
-        <circle cx="13" cy="10" r="1.4" fill="#17150F" />
-        <path d="M18 20 L18 31 L21 28 L24 33 L26 32 L23 27 L27 27 Z" fill="#2B3DB0" stroke="#17150F" strokeWidth="2" strokeLinejoin="round" />
+        <rect x="10" y="3" width="20" height="34" rx="4" fill="#CFD6FF" stroke="#17150F" strokeWidth="2.6" />
+        <polygon points="17,15 26,20 17,25" fill="#2B3DB0" stroke="#17150F" strokeWidth="1.8" strokeLinejoin="round" />
+        <line x1="16" y1="32" x2="24" y2="32" stroke="#17150F" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    title: ['PIXEL ART &', 'ILLUSTRATION'],
+    title: ['MOTION', '& VFX'],
     rotate: '0.6deg',
-    desc: 'Custom pixel art graphics, stylized visual assets, character design, and illustration.',
-    tags: ['PIXEL ART', 'ASSETS', 'CHARACTER DESIGN'],
-    icon: (
-      <svg viewBox="0 0 9 8" shapeRendering="crispEdges" style={{ width: '45px', height: '40px' }} aria-hidden="true">
-        <path d="M2 0h2v1h-2zM5 0h2v1h-2zM1 1h7v1h-7zM0 2h9v1h-9zM0 3h9v1h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z" fill="#E0452F" />
-      </svg>
-    ),
-  },
-  {
-    title: ['CREATIVE', 'BRANDING'],
-    rotate: '-0.6deg',
-    desc: 'Unique visual identity, custom typography, logo design, and cohesive brand styling.',
-    tags: ['LOGO DESIGN', 'BRAND STYLE', 'GRAPHICS'],
+    desc: 'Custom motion graphics, kinetic typography, seamless transitions, and clean visual effects.',
+    tags: ['AFTER EFFECTS', 'MOTION GFX', 'VFX'],
     icon: (
       <svg viewBox="0 0 40 40" style={{ width: '44px', height: '44px' }} aria-hidden="true">
         <circle cx="20" cy="20" r="16" fill="#CFD6FF" stroke="#17150F" strokeWidth="2.6" />
         <path d="M20 9 Q20 20 31 20 Q20 20 20 31 Q20 20 9 20 Q20 20 20 9 Z" fill="#FFB300" stroke="#17150F" strokeWidth="2.2" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    title: ['COLOR &', 'SOUND DESIGN'],
+    rotate: '-0.6deg',
+    desc: 'Cinematic color grading, rich tonal matching, crisp dialogue cleanup, and layered sound design.',
+    tags: ['DAVINCI RESOLVE', 'COLOR GRADE', 'SFX'],
+    icon: (
+      <svg viewBox="0 0 40 40" style={{ width: '44px', height: '44px' }} aria-hidden="true">
+        <rect x="3" y="6" width="34" height="28" rx="4" fill="#FFB300" stroke="#17150F" strokeWidth="2.6" />
+        <path d="M9 20 H13 L16 12 L20 28 L24 15 L27 23 L31 20" fill="none" stroke="#17150F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
@@ -63,25 +60,25 @@ const SERVICES = [
 const REVIEWS = [
   {
     quote:
-      '“Working together was an absolute game-changer! The attention to visual detail, custom pixel touches, and smooth communication made my portfolio stand out completely.”',
-    author: 'Alex Rivera · Founder, PixelCraft Studio',
-    tag: '01 / BRAND FILM',
+      '“Working together completely transformed my channel! The pacing, sound design, and crisp motion graphics pushed our audience retention way up.”',
+    author: 'Alex Rivera · Creator, PixelCraft',
+    tag: '01 / YOUTUBE',
     rotate: '-1.2deg',
     tapeRotate: '-3deg',
   },
   {
     quote:
-      '“Super creative, responsive, and easy to work with. Captured my personality perfectly in the designs and delivered ahead of schedule. Highly recommended!”',
+      '“Super creative, fast turnaround, and effortless to work with. Nailed the hook and rhythm on every single reel and delivered ahead of schedule.”',
     author: 'Elena Rostova · Creative Director',
-    tag: '02 / COMMERCIAL',
+    tag: '02 / REELS & SHORTS',
     rotate: '0.9deg',
     tapeRotate: '2deg',
   },
   {
     quote:
-      '“Incredible attention to detail from pre-production to the final cut. The visual assets and rhythmic pacing elevated the entire piece.”',
+      '“Incredible attention to detail from rough cut to final color grade. The rhythmic edits and immersive SFX elevated the entire film.”',
     author: 'Marcus Chen · Producer, Vibe Media',
-    tag: '03 / MUSIC VIDEO',
+    tag: '03 / BRAND FILM',
     rotate: '-0.7deg',
     tapeRotate: '-2deg',
   },

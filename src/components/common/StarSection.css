@@ -1,0 +1,65 @@
+.star-section {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.star-underlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star-content {
+  position: relative;
+  z-index: 1;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: star-twinkle var(--twinkle-dur, 3.5s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+.star-sparkle {
+  position: absolute;
+  background: #ffffff;
+  clip-path: polygon(
+    50% 0%,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0% 50%,
+    40% 40%
+  );
+  animation: star-twinkle var(--twinkle-dur, 4.2s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min-op, 0.25);
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: var(--star-max-op, 1);
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-dot,
+  .star-sparkle {
+    animation: none;
+    opacity: var(--star-max-op, 0.85);
+  }
+}

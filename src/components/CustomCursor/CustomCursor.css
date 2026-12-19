@@ -1,0 +1,128 @@
+/* Hide native cursor globally when custom cursor is active on mouse devices */
+html.stoodo-cursor-active,
+html.stoodo-cursor-active * {
+  cursor: none !important;
+}
+
+html.stoodo-cursor-active [data-cursor='native'],
+html.stoodo-cursor-active [data-cursor='native'] * {
+  cursor: auto !important;
+}
+
+.stoodo-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+.stoodo-cursor-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stoodo-cursor-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.15s ease;
+}
+
+.stoodo-cursor-inner {
+  transform-origin: 0 0;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stoodo-cursor-inner--pointer {
+  transform: rotate(7deg);
+}
+
+.stoodo-cursor-inner--grab {
+  transform: rotate(-3deg);
+}
+
+.stoodo-cursor-inner--grabbing {
+  transform: rotate(-6deg) scale(0.92);
+}
+
+.stoodo-cursor-inner--pressed {
+  transform: scale(0.86);
+}
+
+.stoodo-cursor-inner--pointer.stoodo-cursor-inner--pressed {
+  transform: rotate(7deg) scale(0.86);
+}
+
+.stoodo-cursor-inner--grabbing.stoodo-cursor-inner--pressed {
+  transform: rotate(-6deg) scale(0.88);
+}
+
+/* Trail doodles (up to 12 alive at once for a longer tail) */
+.stoodo-cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: stoodo-trail-fade 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stoodo-trail-fade {
+  0% {
+    opacity: 0.98;
+    transform: translate(-50%, -50%) scale(1.15) rotate(var(--trail-rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15) rotate(calc(var(--trail-rot, 0deg) + 55deg));
+  }
+}
+
+/* Click burst (9 petals + 3 stars bursting outward for ~0.5s) */
+.stoodo-cursor-burst {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.stoodo-burst-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: stoodo-burst-pop 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stoodo-burst-pop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--burst-angle)) translateY(-8px) scale(0.45);
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--burst-angle)) translateY(calc(var(--burst-dist) * -1)) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stoodo-cursor-inner {
+    transition: none;
+  }
+  .stoodo-cursor-trail,
+  .stoodo-cursor-burst {
+    display: none;
+  }
+}

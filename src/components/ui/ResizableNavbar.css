@@ -1,0 +1,263 @@
+.rnav-root {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  width: 100%;
+  pointer-events: none;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.rnav-body {
+  position: relative;
+  z-index: 60;
+  margin: 0 auto;
+  display: none;
+  max-width: 1200px;
+  border-radius: 9999px;
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+  .rnav-body {
+    display: block;
+    min-width: 760px;
+  }
+}
+
+.rnav-glass {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rnav-body-inner {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 18px;
+  box-sizing: border-box;
+}
+
+.rnav-items {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .rnav-items {
+    display: flex;
+  }
+}
+
+.rnav-item-link {
+  position: relative;
+  padding: 8px 14px;
+  color: #1c1917;
+  text-decoration: none;
+  border-radius: 9999px;
+  pointer-events: auto;
+  transition: color 0.2s ease;
+}
+
+.rnav-item-link:hover {
+  color: #000000;
+}
+
+.rnav-item-hover-pill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.rnav-item-label {
+  position: relative;
+  z-index: 20;
+}
+
+.rnav-logo {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1c1917;
+  text-decoration: none;
+}
+
+.rnav-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: #ec1e28;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.rnav-actions {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rnav-btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.rnav-btn:hover {
+  transform: translateY(-2px);
+}
+
+.rnav-btn--primary {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1c1917;
+  box-shadow:
+    0 2px 10px rgba(28, 25, 23, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+.rnav-btn--secondary {
+  background-color: transparent;
+  color: #1c1917;
+}
+
+.rnav-btn--dark {
+  background-color: #1c1917;
+  color: #f9f5e8;
+  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.2);
+}
+
+.rnav-btn--gradient {
+  background-color: #ec1e28;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(236, 30, 40, 0.28);
+}
+
+.rnav-btn--full {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile */
+.rnav-mobile {
+  position: relative;
+  z-index: 50;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: calc(100vw - 24px);
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+  .rnav-mobile {
+    display: none;
+  }
+}
+
+.rnav-mobile-glass {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rnav-mobile-inner {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: 8px 14px;
+  box-sizing: border-box;
+}
+
+.rnav-mobile-header {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rnav-mobile-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #1c1917;
+  cursor: pointer;
+}
+
+.rnav-mobile-menu {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.rnav-mobile-menu-glass {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rnav-mobile-menu-inner {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 20px 16px;
+  box-sizing: border-box;
+}
+
+.rnav-mobile-link {
+  display: block;
+  width: 100%;
+  padding: 6px 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1c1917;
+  text-decoration: none;
+}
+
+.rnav-mobile-actions {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}

@@ -76,7 +76,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 34px;
+  gap: 44px;
   padding: 22px 40px 0;
 }
 
@@ -84,12 +84,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .work-brand-box {
-  width: 170px;
-  height: 64px;
+  width: 220px;
+  height: 96px;
   background: #F9F5E8;
   border: 2.5px dashed #5B3A14;
   box-sizing: border-box;
@@ -100,11 +100,30 @@
   font-size: 12px;
   color: #5B3A14;
   box-shadow: 4px 4px 0 #0A0C33;
+  text-decoration: none;
+  overflow: hidden;
+  padding: 6px 10px;
+}
+
+.work-brand-box--has-logo {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.work-brand-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .work-brand-label {
   font-family: Silkscreen, monospace;
-  font-size: 11px;
+  font-size: 15px;
   color: #D9D4BE;
 }
 
@@ -185,18 +204,37 @@
   overflow: hidden;
   padding-top: 14px;
   margin-top: -8px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.work-cards--dragging {
+  cursor: grabbing;
 }
 
 .work-cards-track {
   display: flex;
+  align-items: flex-start;
   gap: 30px;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
+.work-cards-track--dragging {
+  transition: none;
+}
+
 .work-card {
-  flex: 0 0 560px;
   position: relative;
+}
+
+.work-card--landscape {
+  flex: 0 0 560px;
+}
+
+.work-card--portrait {
+  flex: 0 0 199px;
 }
 
 .work-pin {
@@ -234,17 +272,138 @@
 
 .work-thumb-slot {
   width: 100%;
-  aspect-ratio: 16 / 9;
   background: #2A2F7A;
   border-radius: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   font-family: Silkscreen, monospace;
   font-size: 12px;
   color: #D9D4BE;
   border: 2px dashed #5560B8;
   box-sizing: border-box;
+  text-align: center;
+  padding: 8px;
+}
+
+.work-thumb-slot--landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.work-thumb-slot--portrait {
+  aspect-ratio: 9 / 16;
+}
+
+.work-thumb-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.work-thumb-media--interactive {
+  cursor: pointer;
+}
+
+.work-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(10, 12, 51, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.work-modal {
+  background: #0B0C1E;
+  border: 3px solid #F9F5E8;
+  box-shadow: 10px 10px 0 #FFB300;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-modal--landscape {
+  max-width: min(1040px, 92vw);
+}
+
+.work-modal--portrait {
+  max-width: min(440px, 90vw);
+}
+
+.work-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-bottom: 2px solid #2A2F7A;
+}
+
+.work-modal-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.work-modal-frame {
+  font-family: Silkscreen, monospace;
+  font-size: 12px;
+  color: #FFB300;
+  white-space: nowrap;
+}
+
+.work-modal-title {
+  font-family: 'Gochi Hand', cursive;
+  font-size: 26px;
+  color: #F9F5E8;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid #F9F5E8;
+  background: transparent;
+  color: #F9F5E8;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.work-modal-close:hover {
+  background: #F9F5E8;
+  color: #17150F;
+}
+
+.work-modal-body {
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-modal-video {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  background: #000000;
 }
 
 .work-film-meta {

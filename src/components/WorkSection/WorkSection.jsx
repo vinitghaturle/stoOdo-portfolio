@@ -1,135 +1,291 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import TimeBadge from '../common/TimeBadge.jsx';
 import CutoutLine from '../common/CutoutLine.jsx';
 import cutoutData from '../common/cutoutData.json';
 import './WorkSection.css';
 
+// Edit BRANDS with your logo image URLs and display names
 const BRANDS = [
-  { name: 'BRAND ONE', rotate: '-2deg' },
-  { name: 'BRAND TWO', rotate: '1.5deg' },
-  { name: 'BRAND THREE', rotate: '-1deg' },
-  { name: 'BRAND FOUR', rotate: '2deg' },
+  { name: 'Mazi Amravati', logoUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/l2.webp', href: '', rotate: '-2deg' },
+  { name: 'GDGoC GHRCE', logoUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/l3.webp', href: '', rotate: '1.5deg' },
+  { name: 'GHRCE', logoUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/l1.webp', href: '', rotate: '-1deg' },
+  // { name: 'BRAND FOUR', logoUrl: '', href: '', rotate: '2deg' },
 ];
 
-const PROJECTS = [
-  { num: '01', frame: 'FRAME 01', code: '1A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
-  { num: '02', frame: 'FRAME 02', code: '2A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
-  { num: '03', frame: 'FRAME 03', code: '3A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
-  { num: '04', frame: 'FRAME 04', code: '4A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
-  { num: '05', frame: 'FRAME 05', code: '5A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
-  { num: '06', frame: 'FRAME 06', code: '6A', title: '[PROJECT TITLE]', category: '[CATEGORY]' },
+// Edit PROJECTS: set aspect to '16/9' or '9/16' (or omit/use 'auto' to auto-detect from mediaUrl)
+const INITIAL_PROJECTS = [
+  {
+    num: '01',
+    frame: 'FRAME 01',
+    code: '1A',
+    title: '[REEL TITLE]',
+    category: '[REEL · 9:16]',
+    aspect: '9/16',
+    mediaUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/v1.mp4',
+  },
+  {
+    num: '02',
+    frame: 'FRAME 02',
+    code: '2A',
+    title: '[PROJECT TITLE]',
+    category: '[LONG FORM]',
+    aspect: '16/9',
+    mediaUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/v2.mp4',
+  },
+  {
+    num: '03',
+    frame: 'FRAME 03',
+    code: '3A',
+    title: '[REEL TITLE]',
+    category: '[REEL · 9:16]',
+    aspect: '9/16',
+    mediaUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/v3.mp4',
+  },
+  {
+    num: '04',
+    frame: 'FRAME 04',
+    code: '4A',
+    title: '[PROJECT TITLE]',
+    category: '[LONG FORM]',
+    aspect: '16/9',
+    mediaUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/v4.mp4',
+  },
+  {
+    num: '05',
+    frame: 'FRAME 05',
+    code: '5A',
+    title: '[REEL TITLE]',
+    category: '[REEL · 9:16]',
+    aspect: '9/16',
+    mediaUrl: 'https://assets-stoodo.campuszoneghrce.workers.dev/v5.mp4',
+  },
 ];
 
-const CARD_STEP_PX = 590;
+const CARD_GAP = 30;
+const CARD_WIDTH_16_9 = 560;
+const CARD_WIDTH_9_16 = 199;
+
+function isVideoUrl(url = '') {
+  return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
+}
+
+function getInstagramEmbedUrl(url = '') {
+  const match = url.match(/instagram\.com\/(?:reel|p)\/([^/?#]+)/i);
+  return match ? `https://www.instagram.com/reel/${match[1]}/embed/` : null;
+}
 
 export default function WorkSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [projects, setProjects] = useState(INITIAL_PROJECTS);
+  const total = projects.length;
+  const [trackIndex, setTrackIndex] = useState(total);
+  const [skipTransition, setSkipTransition] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [modalProject, setModalProject] = useState(null);
+  const trackRef = useRef(null);
+  const dragStartRef = useRef({ x: 0, time: 0, pointerId: null, captured: false });
+  const modalVideoRef = useRef(null);
+
+  const loopProjects = useMemo(
+    () => [...projects, ...projects, ...projects],
+    [projects]
+  );
+
+  useEffect(() => {
+    if (!modalProject) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setModalProject(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    const video = modalVideoRef.current;
+    if (video) {
+      video.muted = false;
+      video.play().catch(() => {});
+    }
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [modalProject]);
+
+  const cardOffsets = useMemo(() => {
+    const offsets = [0];
+    for (let i = 0; i < loopProjects.length - 1; i += 1) {
+      const w = loopProjects[i].aspect === '9/16' ? CARD_WIDTH_9_16 : CARD_WIDTH_16_9;
+      offsets.push(offsets[i] + w + CARD_GAP);
+    }
+    return offsets;
+  }, [loopProjects]);
+
+  const loopWidth = cardOffsets[total] || 1;
+
+  const normalizeTrackIndex = (idx) => {
+    if (idx >= total && idx < total * 2) return;
+    const normalized = (((idx % total) + total) % total) + total;
+    const el = trackRef.current;
+    if (el) {
+      el.style.transition = 'none';
+      el.style.transform = `translateX(${-cardOffsets[normalized]}px)`;
+      void el.offsetHeight;
+      el.style.transition = '';
+    }
+    setSkipTransition(true);
+    setTrackIndex(normalized);
+    requestAnimationFrame(() => {
+      setSkipTransition(false);
+    });
+  };
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length);
+    setSkipTransition(false);
+    setTrackIndex((prev) => {
+      const next = prev - 1;
+      return next < 0 ? total - 1 : next;
+    });
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % PROJECTS.length);
+    setSkipTransition(false);
+    setTrackIndex((prev) => {
+      const next = prev + 1;
+      return next >= loopProjects.length ? total : next;
+    });
   };
 
-  const counterText = `${String(activeIndex + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+  const handleMediaAspect = (index, width, height) => {
+    if (!width || !height) return;
+    const detected = height > width ? '9/16' : '16/9';
+    setProjects((prev) =>
+      prev.map((item, i) =>
+        i === index && (!item.aspect || item.aspect === 'auto')
+          ? { ...item, aspect: detected }
+          : item
+      )
+    );
+  };
+
+  const onPointerDown = (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    dragStartRef.current = {
+      x: e.clientX,
+      time: performance.now(),
+      pointerId: e.pointerId,
+      captured: false,
+    };
+    setIsDragging(true);
+    setDragOffset(0);
+  };
+
+  const onPointerMove = (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    if (!dragStartRef.current.captured && Math.abs(dx) > 5) {
+      e.currentTarget.setPointerCapture?.(dragStartRef.current.pointerId);
+      dragStartRef.current.captured = true;
+    }
+    if (dragStartRef.current.captured) {
+      let wrappedDx = dx;
+      if (wrappedDx < -loopWidth) {
+        wrappedDx = ((wrappedDx % loopWidth) + loopWidth) % loopWidth - loopWidth;
+      } else if (wrappedDx > loopWidth) {
+        wrappedDx = wrappedDx % loopWidth;
+      }
+      setDragOffset(wrappedDx);
+    }
+  };
+
+  const finishDrag = (e) => {
+    if (!isDragging) return;
+    if (dragStartRef.current.captured && dragStartRef.current.pointerId !== null) {
+      e.currentTarget.releasePointerCapture?.(dragStartRef.current.pointerId);
+    }
+    const elapsed = Math.max(performance.now() - dragStartRef.current.time, 1);
+    const velocity = dragOffset / elapsed;
+    const currentX = cardOffsets[trackIndex] - dragOffset;
+
+    let nextIndex = trackIndex;
+    if (Math.abs(dragOffset) > 120) {
+      let bestDist = Infinity;
+      for (let i = 0; i < cardOffsets.length; i += 1) {
+        const dist = Math.abs(cardOffsets[i] - currentX);
+        if (dist < bestDist) {
+          bestDist = dist;
+          nextIndex = i;
+        }
+      }
+    } else if (dragOffset < -60 || velocity < -0.35) {
+      nextIndex = Math.min(loopProjects.length - 1, trackIndex + 1);
+    } else if (dragOffset > 60 || velocity > 0.35) {
+      nextIndex = Math.max(0, trackIndex - 1);
+    }
+
+    setSkipTransition(false);
+    setTrackIndex(nextIndex);
+    setIsDragging(false);
+    setDragOffset(0);
+  };
+
+  const activeIndex = ((trackIndex % total) + total) % total;
+  const counterText = `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  const translateX = -cardOffsets[trackIndex] + dragOffset;
 
   return (
     <section id="work" className="work-section">
-      {/* <svg
-        viewBox="0 0 1440 960"
-        preserveAspectRatio="xMidYMin slice"
-        className="work-stars"
-        aria-hidden="true"
-      >
-        <circle cx="587" cy="204" r="1.7" fill="#F9F5E8" />
-        <circle cx="1079" cy="249" r="2.2" fill="#F9F5E8" />
-        <circle cx="773" cy="846" r="1.9" fill="#F9F5E8" />
-        <path transform="translate(876 219)" d="M0,-10.365818049020534 Q0,0 10.365818049020534,0 Q0,0 0,10.365818049020534 Q0,0 -10.365818049020534,0 Q0,0 0,-10.365818049020534 Z" fill="#FFD23F" />
-        <path transform="translate(972 162)" d="M0,-14.649704740213119 Q0,0 14.649704740213119,0 Q0,0 0,14.649704740213119 Q0,0 -14.649704740213119,0 Q0,0 0,-14.649704740213119 Z" fill="#FFD23F" />
-        <path transform="translate(1337 490)" d="M0,-11.221351428683167 Q0,0 11.221351428683167,0 Q0,0 0,11.221351428683167 Q0,0 -11.221351428683167,0 Q0,0 0,-11.221351428683167 Z" fill="#F9F5E8" />
-        <circle cx="402" cy="37" r="2.6" fill="#F9F5E8" />
-        <path transform="translate(767 432)" d="M0,-12.449582153292775 Q0,0 12.449582153292775,0 Q0,0 0,12.449582153292775 Q0,0 -12.449582153292775,0 Q0,0 0,-12.449582153292775 Z" fill="#F9F5E8" />
-        <path transform="translate(523 218)" d="M0,-8.44730762934368 Q0,0 8.44730762934368,0 Q0,0 0,8.44730762934368 Q0,0 -8.44730762934368,0 Q0,0 0,-8.44730762934368 Z" fill="#F9F5E8" />
-        <path transform="translate(852 885)" d="M0,-12.942696873725998 Q0,0 12.942696873725998,0 Q0,0 0,12.942696873725998 Q0,0 -12.942696873725998,0 Q0,0 0,-12.942696873725998 Z" fill="#FFD23F" />
-        <path transform="translate(62 442)" d="M0,-7.730441349969373 Q0,0 7.730441349969373,0 Q0,0 0,7.730441349969373 Q0,0 -7.730441349969373,0 Q0,0 0,-7.730441349969373 Z" fill="#F9F5E8" />
-        <path transform="translate(752 205)" d="M0,-7.498599162428849 Q0,0 7.498599162428849,0 Q0,0 0,7.498599162428849 Q0,0 -7.498599162428849,0 Q0,0 0,-7.498599162428849 Z" fill="#FFD23F" />
-        <path transform="translate(385 382)" d="M0,-10.184276696087212 Q0,0 10.184276696087212,0 Q0,0 0,10.184276696087212 Q0,0 -10.184276696087212,0 Q0,0 0,-10.184276696087212 Z" fill="#F9F5E8" />
-        <path transform="translate(1222 552)" d="M0,-12.47231109046199 Q0,0 12.47231109046199,0 Q0,0 0,12.47231109046199 Q0,0 -12.47231109046199,0 Q0,0 0,-12.47231109046199 Z" fill="#F9F5E8" />
-        <path transform="translate(804 700)" d="M0,-14.615128765392212 Q0,0 14.615128765392212,0 Q0,0 0,14.615128765392212 Q0,0 -14.615128765392212,0 Q0,0 0,-14.615128765392212 Z" fill="#FFD23F" />
-        <circle cx="838" cy="71" r="1.9" fill="#F9F5E8" />
-        <circle cx="1165" cy="377" r="1.8" fill="#F9F5E8" />
-        <path transform="translate(158 795)" d="M0,-13.494940152125604 Q0,0 13.494940152125604,0 Q0,0 0,13.494940152125604 Q0,0 -13.494940152125604,0 Q0,0 0,-13.494940152125604 Z" fill="#FFD23F" />
-        <path transform="translate(643 301)" d="M0,-12.880272853968298 Q0,0 12.880272853968298,0 Q0,0 0,12.880272853968298 Q0,0 -12.880272853968298,0 Q0,0 0,-12.880272853968298 Z" fill="#FFD23F" />
-        <circle cx="1236" cy="657" r="2.4" fill="#F9F5E8" />
-        <circle cx="961" cy="247" r="2.3" fill="#F9F5E8" />
-        <path transform="translate(141 411)" d="M0,-9.305912864410056 Q0,0 9.305912864410056,0 Q0,0 0,9.305912864410056 Q0,0 -9.305912864410056,0 Q0,0 0,-9.305912864410056 Z" fill="#F9F5E8" />
-        <path transform="translate(1282 791)" d="M0,-11.799197138440041 Q0,0 11.799197138440041,0 Q0,0 0,11.799197138440041 Q0,0 -11.799197138440041,0 Q0,0 0,-11.799197138440041 Z" fill="#F9F5E8" />
-        <circle cx="384" cy="797" r="2.2" fill="#F9F5E8" />
-        <path transform="translate(873 276)" d="M0,-12.438488161298341 Q0,0 12.438488161298341,0 Q0,0 0,12.438488161298341 Q0,0 -12.438488161298341,0 Q0,0 0,-12.438488161298341 Z" fill="#F9F5E8" />
-        <circle cx="950" cy="413" r="2.5" fill="#F9F5E8" />
-      </svg> */}
-
-      {/* <svg
-        viewBox="0 0 340 340"
-        className="work-web"
-        fill="none"
-        stroke="#8F95D6"
-        strokeWidth="1.6"
-        aria-hidden="true"
-      >
-        <line x1="0" y1="0" x2="340" y2="0" />
-        <line x1="0" y1="0" x2="328" y2="88" />
-        <line x1="0" y1="0" x2="294" y2="170" />
-        <line x1="0" y1="0" x2="240" y2="240" />
-        <line x1="0" y1="0" x2="170" y2="294" />
-        <line x1="0" y1="0" x2="88" y2="328" />
-        <line x1="0" y1="0" x2="0" y2="340" />
-        <path d="M70,0 L61,16 L61,35 L45,45 L35,61 L16,61 L0,70" />
-        <path d="M120,0 L104,28 L104,60 L76,76 L60,104 L28,104 L0,120" />
-        <path d="M175,0 L152,41 L152,87 L111,111 L88,152 L41,152 L0,175" />
-        <path d="M235,0 L204,55 L204,117 L150,150 L118,204 L55,204 L0,235" />
-        <path d="M300,0 L261,70 L260,150 L191,191 L150,260 L70,261 L0,300" />
-      </svg>
-
-      <div aria-hidden="true" className="work-spider-thread" />
-      <div aria-hidden="true" className="work-spider">
-        <svg viewBox="0 0 9 7" shapeRendering="crispEdges" className="work-spider-svg" aria-hidden="true">
-          <path
-            d="M2 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM3 1h3v1h-3zM7 1h1v1h-1zM0 2h1v1h-1zM2 2h5v1h-5zM8 2h1v1h-1zM1 3h2v1h-2zM4 3h1v1h-1zM6 3h2v1h-2zM0 4h1v1h-1zM2 4h5v1h-5zM8 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1z"
-            fill="#0A0A14"
-          />
-          <path d="M3 3h1v1h-1zM5 3h1v1h-1z" fill="#FF5A3C" />
-        </svg>
-      </div> */}
-
-      {/* <svg viewBox="0 0 140 140" className="work-moon" aria-hidden="true">
-        <circle cx="70" cy="70" r="60" fill="#FFF1B8" stroke="#17150F" strokeWidth="3.4" />
-        <circle cx="50" cy="52" r="11" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
-        <circle cx="88" cy="86" r="15" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
-        <circle cx="92" cy="40" r="7" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
-        <circle cx="46" cy="96" r="6" fill="#F1DC8A" stroke="#17150F" strokeWidth="2" />
-      </svg> */}
-
       <div className="work-container">
-        <div className="work-badge-row">
+        {/* <div className="work-badge-row">
           <TimeBadge time="12:00 AM" label="MIDNIGHT" icon="moon" rotate="1.5deg" />
-        </div>
+        </div> */}
 
         <div className="work-trusted-title">trusted by</div>
 
         <div className="work-brands">
-          {BRANDS.map((brand) => (
-            <div
-              key={brand.name}
-              className="work-brand-item"
-              style={{ transform: `rotate(${brand.rotate})` }}
-            >
-              <div className="work-brand-box">[ LOGO ]</div>
-              <div className="work-brand-label">{brand.name}</div>
-            </div>
-          ))}
+          {BRANDS.map((brand) => {
+            const boxContent = brand.logoUrl ? (
+              <img
+                src={brand.logoUrl}
+                alt={brand.name}
+                className="work-brand-img"
+                loading="lazy"
+              />
+            ) : (
+              '[ LOGO ]'
+            );
+
+            const boxClass = brand.logoUrl
+              ? 'work-brand-box work-brand-box--has-logo'
+              : 'work-brand-box';
+
+            return (
+              <div
+                key={brand.name}
+                className="work-brand-item"
+                style={{ transform: `rotate(${brand.rotate})` }}
+              >
+                {brand.href ? (
+                  <a
+                    href={brand.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={boxClass}
+                  >
+                    {boxContent}
+                  </a>
+                ) : (
+                  <div className={boxClass}>{boxContent}</div>
+                )}
+                <div className="work-brand-label">{brand.name}</div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="work-header-row">
@@ -199,37 +355,159 @@ export default function WorkSection() {
             <path d="M-10,34 Q200,70 400,40 T820,44 T1250,36 T1460,46" />
           </svg>
 
-          <div className="work-cards">
+          <div
+            className={`work-cards${isDragging ? ' work-cards--dragging' : ''}`}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+          >
             <div
-              className="work-cards-track"
-              style={{ transform: `translateX(-${activeIndex * CARD_STEP_PX}px)` }}
+              ref={trackRef}
+              className={`work-cards-track${
+                isDragging || skipTransition ? ' work-cards-track--dragging' : ''
+              }`}
+              style={{ transform: `translateX(${translateX}px)` }}
+              onTransitionEnd={(e) => {
+                if (e.target === e.currentTarget) {
+                  normalizeTrackIndex(trackIndex);
+                }
+              }}
             >
-              {PROJECTS.map((project) => (
-                <div key={project.num} className="work-card">
-                  <div className="work-pin" />
-                  <div className="work-film-frame">
-                    <div className="work-film-perfs" />
-                    <div className="work-thumb-wrap">
-                      <div data-picture-slot="" className="work-thumb-slot">
-                        DROP THUMBNAIL
+              {loopProjects.map((project, index) => {
+                const isPortrait = project.aspect === '9/16';
+                const baseIndex = index % total;
+                return (
+                  <div
+                    key={`${project.num}-${index}`}
+                    className={`work-card ${isPortrait ? 'work-card--portrait' : 'work-card--landscape'}`}
+                  >
+                    <div className="work-pin" />
+                    <div className="work-film-frame">
+                      <div className="work-film-perfs" />
+                      <div className="work-thumb-wrap">
+                        <div
+                          data-picture-slot=""
+                          className={`work-thumb-slot ${isPortrait ? 'work-thumb-slot--portrait' : 'work-thumb-slot--landscape'}`}
+                          onDoubleClick={() => {
+                            if (isVideoUrl(project.mediaUrl)) {
+                              setModalProject(project);
+                            }
+                          }}
+                        >
+                          {project.mediaUrl ? (
+                            isVideoUrl(project.mediaUrl) ? (
+                              <video
+                                src={project.mediaUrl}
+                                crossOrigin="anonymous"
+                                className="work-thumb-media work-thumb-media--interactive"
+                                title="Double-click to open in player"
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                preload="auto"
+                                onDoubleClick={() => setModalProject(project)}
+                                onLoadedMetadata={(e) =>
+                                  handleMediaAspect(
+                                    baseIndex,
+                                    e.currentTarget.videoWidth,
+                                    e.currentTarget.videoHeight
+                                  )
+                                }
+                              />
+                            ) : getInstagramEmbedUrl(project.mediaUrl) ? (
+                              <iframe
+                                src={getInstagramEmbedUrl(project.mediaUrl)}
+                                title={project.title}
+                                className="work-thumb-media"
+                                style={{ border: 'none' }}
+                                allow="autoplay; encrypted-media"
+                                allowFullScreen
+                              />
+                            ) : (
+                              <img
+                                src={project.mediaUrl}
+                                alt={project.title}
+                                className="work-thumb-media"
+                                draggable={false}
+                                onLoad={(e) =>
+                                  handleMediaAspect(
+                                    baseIndex,
+                                    e.currentTarget.naturalWidth,
+                                    e.currentTarget.naturalHeight
+                                  )
+                                }
+                              />
+                            )
+                          ) : (
+                            `DROP ${isPortrait ? '9:16 REEL' : '16:9'} MEDIA`
+                          )}
+                        </div>
                       </div>
+                      <div className="work-film-meta">
+                        <span>{project.frame}</span>
+                        <span>{project.code}</span>
+                      </div>
+                      <div className="work-film-perfs" />
                     </div>
-                    <div className="work-film-meta">
-                      <span>{project.frame}</span>
-                      <span>{project.code}</span>
+                    <div className="work-project-title">{project.title}</div>
+                    <div className="work-project-category">
+                      {project.num} — {project.category}
                     </div>
-                    <div className="work-film-perfs" />
                   </div>
-                  <div className="work-project-title">{project.title}</div>
-                  <div className="work-project-category">
-                    {project.num} — {project.category}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
+      {modalProject &&
+        createPortal(
+          <div
+            className="work-modal-backdrop"
+            onClick={() => setModalProject(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={modalProject.title}
+          >
+            <div
+              className={`work-modal ${
+                modalProject.aspect === '9/16'
+                  ? 'work-modal--portrait'
+                  : 'work-modal--landscape'
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="work-modal-header">
+                <div className="work-modal-meta">
+                  <span className="work-modal-frame">{modalProject.frame}</span>
+                  <span className="work-modal-title">{modalProject.title}</span>
+                </div>
+                <button
+                  type="button"
+                  className="work-modal-close"
+                  aria-label="Close video modal"
+                  onClick={() => setModalProject(null)}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="work-modal-body">
+                <video
+                  ref={modalVideoRef}
+                  src={modalProject.mediaUrl}
+                  crossOrigin="anonymous"
+                  className="work-modal-video"
+                  autoPlay
+                  controls
+                  playsInline
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
