@@ -261,3 +261,46 @@
   gap: 10px;
   margin-top: 6px;
 }
+
+@media (max-width: 767px) {
+  .rnav-root {
+    top: max(14px, env(safe-area-inset-top));
+  }
+
+  .rnav-logo,
+  .rnav-mobile-toggle-btn {
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  .rnav-mobile-toggle-btn {
+    width: 44px;
+    border-radius: 50%;
+  }
+
+  .rnav-glass,
+  .rnav-mobile-glass {
+    background: rgba(255, 253, 244, 0.93) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+
+  .rnav-mobile-menu-inner {
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    padding: 12px 8px;
+    border-top: 1px solid #ded6bf;
+  }
+
+  .rnav-mobile-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding-inline: 10px;
+    border-radius: 12px;
+  }
+
+  .rnav-mobile-link:is(:hover, :focus-visible) {
+    background: #f0d98f;
+  }
+}

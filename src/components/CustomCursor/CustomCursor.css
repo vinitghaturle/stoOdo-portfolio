@@ -126,3 +126,14 @@ html.stoodo-cursor-active [data-cursor='native'] * {
     display: none;
   }
 }
+
+@media (max-width: 767px) {
+  .stoodo-cursor-layer {
+    display: none;
+  }
+
+  html.stoodo-cursor-active,
+  html.stoodo-cursor-active * {
+    cursor: revert-layer !important;
+  }
+}

@@ -267,7 +267,77 @@
 }
 
 @media (max-width: 767px) {
+  .contact-section {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+  }
+
+  .contact-sunflower-tl {
+    opacity: 0.35;
+  }
+
+  .contact-container {
+    padding-inline: var(--gutter, clamp(20px, 5vw, 56px));
+    padding-block: 62px 34px;
+    gap: 44px;
+  }
+
+  .contact-form {
+    padding: 24px clamp(14px, 4.5vw, 30px);
+  }
+
+  .contact-form,
+  .contact-field-label,
+  .contact-input,
+  .contact-textarea {
+    min-width: 0;
+  }
+
+  .contact-input,
+  .contact-checkbox-label {
+    min-height: 44px;
+  }
+
+  .contact-field-label,
+  .contact-social-btn {
+    font-size: 14px;
+  }
+
+  .contact-stamp {
+    right: 14px;
+    width: 62px;
+  }
+
+  .contact-stamp svg {
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .contact-postmark {
+    right: 66px;
+    top: -22px;
+    width: 66px;
+    height: 66px;
+  }
+
+  .contact-salutation {
+    padding-right: 66px;
+  }
+
   .contact-socials-bar {
-    padding: 0 20px 22px;
+    padding: 0 var(--gutter, clamp(20px, 5vw, 56px)) 22px;
+  }
+
+  .contact-socials-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .contact-social-btn {
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 6px;
+    letter-spacing: 0.02em;
   }
 }

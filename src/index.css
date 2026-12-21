@@ -85,6 +85,50 @@ a:hover {
   }
 }
 
+@media (max-width: 767px) {
+  .portfolio-viewport {
+    height: auto !important;
+  }
+
+  .portfolio-viewport .portfolio-canvas {
+    width: 100% !important;
+    transform: none !important;
+    --gutter: clamp(20px, 5vw, 56px);
+  }
+
+  .portfolio-canvas > section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  .portfolio-canvas > #top {
+    scroll-margin-top: 0;
+  }
+
+  .cutout-about {
+    font-size: clamp(38px, 8.5vw, 86px);
+  }
+
+  .cutout-story-sm {
+    font-size: clamp(29px, 7.1vw, 78px);
+  }
+
+  .cutout-story-lg {
+    font-size: clamp(45px, 12.4vw, 172px);
+  }
+
+  .cutout-work {
+    font-size: clamp(32px, 6vw, 58px);
+  }
+
+  .cutout-services {
+    font-size: clamp(34px, 6.5vw, 76px);
+  }
+
+  .cutout-contact {
+    font-size: clamp(33px, 6.9vw, 65px);
+  }
+}
+
 .grain-overlay {
   position: absolute;
   left: 0;

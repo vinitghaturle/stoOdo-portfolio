@@ -429,3 +429,108 @@
   color: #D9D4BE;
   margin-top: 4px;
 }
+
+@media (max-width: 767px) {
+  .work-section {
+    min-height: 0;
+  }
+
+  .work-container {
+    padding-block: 65px 66px;
+  }
+
+  .work-brands {
+    gap: clamp(12px, 3vw, 40px);
+    padding: 18px var(--gutter, clamp(20px, 5vw, 56px)) 0;
+  }
+
+  .work-brand-box {
+    width: clamp(75px, 23vw, 170px);
+    height: clamp(52px, 12vw, 94px);
+  }
+
+  .work-brand-item {
+    flex: 1 1 0;
+    max-width: 195px;
+    min-width: 80px;
+  }
+
+  .work-brand-label {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .work-moon {
+    top: 16px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .work-web {
+    width: 110px;
+    height: 110px;
+  }
+
+  .work-spider,
+  .work-spider-thread {
+    display: none;
+  }
+
+  .work-header-row {
+    padding: 54px var(--gutter, clamp(20px, 5vw, 56px)) 0;
+  }
+
+  .work-filmstrip-wrap {
+    margin-top: 44px;
+    padding-inline: var(--gutter, clamp(20px, 5vw, 56px));
+  }
+
+  .work-cards {
+    --film-width: calc(100vw - 2 * var(--gutter, clamp(20px, 5vw, 56px)));
+    --reel-width: clamp(178px, 47vw, 205px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: #cbc3a9 #12154a;
+    touch-action: auto;
+    cursor: auto;
+    user-select: auto;
+    padding-bottom: 16px;
+  }
+
+  .work-cards-track {
+    transform: none !important;
+    will-change: auto;
+    padding-inline-end: calc(100% - var(--reel-width));
+  }
+
+  .work-card {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .work-card--landscape {
+    flex-basis: min(560px, calc(var(--film-width) - 22px));
+  }
+
+  .work-card--portrait {
+    flex-basis: var(--reel-width);
+  }
+
+  .work-thumb-slot {
+    position: relative;
+  }
+
+  .work-thumb-media {
+    object-fit: contain;
+  }
+
+  .work-project-title {
+    font-size: clamp(24px, 5vw, 32px);
+  }
+
+  .work-film-meta,
+  .work-project-category {
+    font-size: 12px;
+  }
+}

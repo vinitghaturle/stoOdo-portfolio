@@ -84,13 +84,20 @@
 }
 
 @media (max-width: 767px) {
-  .site-footer {
-    --footer-links-top-space: 88px;
-    --footer-links-bottom-space: 20px;
-    --footer-svg-height: 220px;
+  .site-footer-top {
+    padding: 32px var(--gutter, clamp(20px, 5vw, 56px)) 16px;
   }
 
-  .site-footer-top {
-    padding: var(--footer-links-top-space) 20px var(--footer-links-bottom-space);
+  .site-footer-top-link {
+    min-height: 44px;
+  }
+
+  .site-footer-art {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .site-footer-copyright {
+    font-size: 12px;
   }
 }

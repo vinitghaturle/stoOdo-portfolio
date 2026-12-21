@@ -87,3 +87,52 @@
     animation: none;
   }
 }
+
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+    padding: 84px 0 40px;
+  }
+
+  .hero-stage {
+    position: relative;
+    inset: auto;
+    margin-inline: auto;
+    width: min(100%, 960px);
+    height: auto;
+    aspect-ratio: auto;
+    transform: none;
+  }
+
+  .hero-bg {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-port-group {
+    transform: translate(44px, 20px);
+  }
+
+  .hero-folio-group {
+    transform: translate(-1161px, 260px);
+  }
+
+  .hero-f-group {
+    transform: translate(460px, -80px);
+  }
+
+  .hero-character {
+    position: relative;
+    z-index: 2;
+    left: auto;
+    top: auto;
+    width: min(95%, 420px);
+    height: auto;
+    margin: -35% auto -40px;
+    transform: none;
+    transform-origin: bottom center;
+  }
+}

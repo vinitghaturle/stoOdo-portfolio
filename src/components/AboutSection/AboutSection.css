@@ -248,3 +248,71 @@
   height: 48px;
   transform: rotate(70deg);
 }
+
+@media (max-width: 767px) {
+  .about-section {
+    min-height: 0;
+  }
+
+  .about-container {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gutter, clamp(20px, 5vw, 56px));
+    padding-block: 52px 74px;
+    gap: 28px;
+  }
+
+  .about-photos {
+    width: min(100%, 480px);
+    aspect-ratio: 1.04;
+    min-height: 0;
+    margin: 0 auto;
+  }
+
+  .about-polaroid-main {
+    left: 4%;
+    width: 72%;
+    padding: 12px 12px 44px;
+  }
+
+  .about-polaroid-pixel {
+    left: auto;
+    right: 4%;
+    top: auto;
+    bottom: 4%;
+    width: 39%;
+    padding: 9px 9px 34px;
+  }
+
+  .about-pixel-frame svg {
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .about-tape--tl {
+    left: -12px;
+  }
+
+  .about-tape--tr {
+    right: -16px;
+  }
+
+  .about-sun-svg {
+    width: 220px;
+    height: 220px;
+  }
+
+  .about-sunflower-lg,
+  .about-sunflower-sm {
+    display: none;
+  }
+
+  .about-content {
+    width: min(100%, 660px);
+    margin-inline: auto;
+  }
+
+  .about-bio,
+  .scrambled-text.about-bio {
+    font-size: 17px;
+  }
+}

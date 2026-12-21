@@ -194,3 +194,40 @@
   font-size: 11px;
   color: #2B3DB0;
 }
+
+@media (max-width: 767px) {
+  .services-section {
+    min-height: 0;
+  }
+
+  .services-dawn-sky {
+    height: clamp(160px, 32vw, 320px);
+  }
+
+  .services-pixel-wrap {
+    top: clamp(68px, 17vw, 170px);
+  }
+
+  .services-sunflower-left,
+  .services-sunflower-right {
+    display: none;
+  }
+
+  .services-container {
+    padding-inline: var(--gutter, clamp(20px, 5vw, 56px));
+    padding-block: clamp(230px, 40vw, 395px) 76px;
+  }
+
+  .services-grid {
+    margin-top: 38px;
+    gap: 42px;
+  }
+
+  .service-tag {
+    font-size: 12px;
+  }
+
+  .review-caption {
+    font-size: 14px;
+  }
+}

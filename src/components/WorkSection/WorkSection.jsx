@@ -83,6 +83,8 @@ export default function WorkSection() {
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [modalProject, setModalProject] = useState(null);
+  const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
+  const stripRef = useRef(null);
   const trackRef = useRef(null);
   const dragStartRef = useRef({ x: 0, time: 0, pointerId: null, captured: false });
   const modalVideoRef = useRef(null);
@@ -145,7 +147,56 @@ export default function WorkSection() {
     });
   };
 
+  const isMobileViewport = () =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+
+  const scrollMobileBy = (delta) => {
+    const strip = stripRef.current;
+    const track = trackRef.current;
+    if (!strip || !track) return;
+    const cards = Array.from(track.children).slice(0, total);
+    if (!cards.length) return;
+    const baseOffset = cards[0].offsetLeft;
+    const nextIdx = ((mobileActiveIndex + delta) % total + total) % total;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.scrollTo({
+      left: cards[nextIdx].offsetLeft - baseOffset,
+      behavior: reducedMotion ? 'instant' : 'smooth',
+    });
+    setMobileActiveIndex(nextIdx);
+  };
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    const track = trackRef.current;
+    if (!strip || !track) return undefined;
+
+    const onScroll = () => {
+      if (!isMobileViewport()) return;
+      const cards = Array.from(track.children).slice(0, total);
+      if (!cards.length) return;
+      const baseOffset = cards[0].offsetLeft;
+      let nearest = 0;
+      let minDist = Infinity;
+      for (let i = 0; i < cards.length; i += 1) {
+        const dist = Math.abs(cards[i].offsetLeft - baseOffset - strip.scrollLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          nearest = i;
+        }
+      }
+      setMobileActiveIndex(nearest);
+    };
+
+    strip.addEventListener('scroll', onScroll, { passive: true });
+    return () => strip.removeEventListener('scroll', onScroll);
+  }, [total]);
+
   const handlePrev = () => {
+    if (isMobileViewport()) {
+      scrollMobileBy(-1);
+      return;
+    }
     setSkipTransition(false);
     setTrackIndex((prev) => {
       const next = prev - 1;
@@ -154,6 +205,10 @@ export default function WorkSection() {
   };
 
   const handleNext = () => {
+    if (isMobileViewport()) {
+      scrollMobileBy(1);
+      return;
+    }
     setSkipTransition(false);
     setTrackIndex((prev) => {
       const next = prev + 1;
@@ -174,6 +229,7 @@ export default function WorkSection() {
   };
 
   const onPointerDown = (e) => {
+    if (isMobileViewport()) return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     dragStartRef.current = {
       x: e.clientX,
@@ -234,7 +290,7 @@ export default function WorkSection() {
     setDragOffset(0);
   };
 
-  const activeIndex = ((trackIndex % total) + total) % total;
+  const activeIndex = isMobileViewport() ? mobileActiveIndex : ((trackIndex % total) + total) % total;
   const counterText = `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
   const translateX = -cardOffsets[trackIndex] + dragOffset;
 
@@ -356,6 +412,7 @@ export default function WorkSection() {
           </svg>
 
           <div
+            ref={stripRef}
             className={`work-cards${isDragging ? ' work-cards--dragging' : ''}`}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
