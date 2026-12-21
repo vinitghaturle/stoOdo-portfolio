@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import TimeBadge from '../common/TimeBadge.jsx';
 import CutoutLine from '../common/CutoutLine.jsx';
 import cutoutData from '../common/cutoutData.json';
 import './WorkSection.css';
@@ -13,8 +12,7 @@ const BRANDS = [
   // { name: 'BRAND FOUR', logoUrl: '', href: '', rotate: '2deg' },
 ];
 
-// Edit PROJECTS: set aspect to '16/9' or '9/16' (or omit/use 'auto' to auto-detect from mediaUrl)
-const INITIAL_PROJECTS = [
+const PROJECTS = [
   {
     num: '01',
     frame: 'FRAME 01',
@@ -62,9 +60,7 @@ const INITIAL_PROJECTS = [
   },
 ];
 
-const CARD_GAP = 30;
-const CARD_WIDTH_16_9 = 560;
-const CARD_WIDTH_9_16 = 199;
+const AUTO_ADVANCE_MS = 2000;
 
 function isVideoUrl(url = '') {
   return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
@@ -75,25 +71,85 @@ function getInstagramEmbedUrl(url = '') {
   return match ? `https://www.instagram.com/reel/${match[1]}/embed/` : null;
 }
 
+function getSignedOffset(index, activeIndex, total) {
+  let offset = index - activeIndex;
+  const half = Math.floor(total / 2);
+  if (offset > half) offset -= total;
+  if (offset < -half) offset += total;
+  return offset;
+}
+
+function getCardSlotStyle(offset) {
+  if (offset === 0) {
+    return {
+      transform: 'translateX(0) scale(1)',
+      zIndex: 30,
+      opacity: 1,
+      filter: 'brightness(1)',
+    };
+  }
+  if (offset === -1 || offset === 1) {
+    const dir = offset;
+    return {
+      transform: `translateX(calc(var(--stack-offset-1) * ${dir})) scale(0.84)`,
+      zIndex: 20,
+      opacity: 0.72,
+      filter: 'brightness(0.65)',
+    };
+  }
+  if (offset === -2 || offset === 2) {
+    const dir = offset > 0 ? 1 : -1;
+    return {
+      transform: `translateX(calc(var(--stack-offset-2) * ${dir})) scale(0.68)`,
+      zIndex: 10,
+      opacity: 0.42,
+      filter: 'brightness(0.45)',
+    };
+  }
+  const dir = offset > 0 ? 1 : -1;
+  return {
+    transform: `translateX(calc(var(--stack-offset-2) * ${dir})) scale(0.55)`,
+    zIndex: 0,
+    opacity: 0,
+    filter: 'brightness(0.35)',
+    pointerEvents: 'none',
+  };
+}
+
 export default function WorkSection() {
-  const [projects, setProjects] = useState(INITIAL_PROJECTS);
-  const total = projects.length;
-  const [trackIndex, setTrackIndex] = useState(total);
-  const [skipTransition, setSkipTransition] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const total = PROJECTS.length;
+  const [activeIndex, setActiveIndex] = useState(0);
   const [modalProject, setModalProject] = useState(null);
-  const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
-  const stripRef = useRef(null);
-  const trackRef = useRef(null);
-  const dragStartRef = useRef({ x: 0, time: 0, pointerId: null, captured: false });
+  const videoRefs = useRef([]);
   const modalVideoRef = useRef(null);
 
-  const loopProjects = useMemo(
-    () => [...projects, ...projects, ...projects],
-    [projects]
-  );
+  // Auto-rotate right-to-left every 2 seconds; resets whenever activeIndex changes
+  useEffect(() => {
+    if (modalProject) return undefined;
+    const timer = window.setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, total, modalProject]);
 
+  // Play only the center front card (offset 0) from currentTime = 0; pause all others
+  useEffect(() => {
+    videoRefs.current.forEach((video, idx) => {
+      if (!video) return;
+      if (idx === activeIndex && !modalProject) {
+        try {
+          video.currentTime = 0;
+        } catch {
+          // Ignore if metadata is not yet loaded
+        }
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [activeIndex, modalProject]);
+
+  // Modal keyboard & scroll-lock handling
   useEffect(() => {
     if (!modalProject) return undefined;
 
@@ -119,188 +175,19 @@ export default function WorkSection() {
     };
   }, [modalProject]);
 
-  const cardOffsets = useMemo(() => {
-    const offsets = [0];
-    for (let i = 0; i < loopProjects.length - 1; i += 1) {
-      const w = loopProjects[i].aspect === '9/16' ? CARD_WIDTH_9_16 : CARD_WIDTH_16_9;
-      offsets.push(offsets[i] + w + CARD_GAP);
-    }
-    return offsets;
-  }, [loopProjects]);
-
-  const loopWidth = cardOffsets[total] || 1;
-
-  const normalizeTrackIndex = (idx) => {
-    if (idx >= total && idx < total * 2) return;
-    const normalized = (((idx % total) + total) % total) + total;
-    const el = trackRef.current;
-    if (el) {
-      el.style.transition = 'none';
-      el.style.transform = `translateX(${-cardOffsets[normalized]}px)`;
-      void el.offsetHeight;
-      el.style.transition = '';
-    }
-    setSkipTransition(true);
-    setTrackIndex(normalized);
-    requestAnimationFrame(() => {
-      setSkipTransition(false);
-    });
-  };
-
-  const isMobileViewport = () =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
-
-  const scrollMobileBy = (delta) => {
-    const strip = stripRef.current;
-    const track = trackRef.current;
-    if (!strip || !track) return;
-    const cards = Array.from(track.children).slice(0, total);
-    if (!cards.length) return;
-    const baseOffset = cards[0].offsetLeft;
-    const nextIdx = ((mobileActiveIndex + delta) % total + total) % total;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    strip.scrollTo({
-      left: cards[nextIdx].offsetLeft - baseOffset,
-      behavior: reducedMotion ? 'instant' : 'smooth',
-    });
-    setMobileActiveIndex(nextIdx);
-  };
-
-  useEffect(() => {
-    const strip = stripRef.current;
-    const track = trackRef.current;
-    if (!strip || !track) return undefined;
-
-    const onScroll = () => {
-      if (!isMobileViewport()) return;
-      const cards = Array.from(track.children).slice(0, total);
-      if (!cards.length) return;
-      const baseOffset = cards[0].offsetLeft;
-      let nearest = 0;
-      let minDist = Infinity;
-      for (let i = 0; i < cards.length; i += 1) {
-        const dist = Math.abs(cards[i].offsetLeft - baseOffset - strip.scrollLeft);
-        if (dist < minDist) {
-          minDist = dist;
-          nearest = i;
-        }
-      }
-      setMobileActiveIndex(nearest);
-    };
-
-    strip.addEventListener('scroll', onScroll, { passive: true });
-    return () => strip.removeEventListener('scroll', onScroll);
-  }, [total]);
-
   const handlePrev = () => {
-    if (isMobileViewport()) {
-      scrollMobileBy(-1);
-      return;
-    }
-    setSkipTransition(false);
-    setTrackIndex((prev) => {
-      const next = prev - 1;
-      return next < 0 ? total - 1 : next;
-    });
+    setActiveIndex((prev) => (prev - 1 + total) % total);
   };
 
   const handleNext = () => {
-    if (isMobileViewport()) {
-      scrollMobileBy(1);
-      return;
-    }
-    setSkipTransition(false);
-    setTrackIndex((prev) => {
-      const next = prev + 1;
-      return next >= loopProjects.length ? total : next;
-    });
+    setActiveIndex((prev) => (prev + 1) % total);
   };
 
-  const handleMediaAspect = (index, width, height) => {
-    if (!width || !height) return;
-    const detected = height > width ? '9/16' : '16/9';
-    setProjects((prev) =>
-      prev.map((item, i) =>
-        i === index && (!item.aspect || item.aspect === 'auto')
-          ? { ...item, aspect: detected }
-          : item
-      )
-    );
-  };
-
-  const onPointerDown = (e) => {
-    if (isMobileViewport()) return;
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    dragStartRef.current = {
-      x: e.clientX,
-      time: performance.now(),
-      pointerId: e.pointerId,
-      captured: false,
-    };
-    setIsDragging(true);
-    setDragOffset(0);
-  };
-
-  const onPointerMove = (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - dragStartRef.current.x;
-    if (!dragStartRef.current.captured && Math.abs(dx) > 5) {
-      e.currentTarget.setPointerCapture?.(dragStartRef.current.pointerId);
-      dragStartRef.current.captured = true;
-    }
-    if (dragStartRef.current.captured) {
-      let wrappedDx = dx;
-      if (wrappedDx < -loopWidth) {
-        wrappedDx = ((wrappedDx % loopWidth) + loopWidth) % loopWidth - loopWidth;
-      } else if (wrappedDx > loopWidth) {
-        wrappedDx = wrappedDx % loopWidth;
-      }
-      setDragOffset(wrappedDx);
-    }
-  };
-
-  const finishDrag = (e) => {
-    if (!isDragging) return;
-    if (dragStartRef.current.captured && dragStartRef.current.pointerId !== null) {
-      e.currentTarget.releasePointerCapture?.(dragStartRef.current.pointerId);
-    }
-    const elapsed = Math.max(performance.now() - dragStartRef.current.time, 1);
-    const velocity = dragOffset / elapsed;
-    const currentX = cardOffsets[trackIndex] - dragOffset;
-
-    let nextIndex = trackIndex;
-    if (Math.abs(dragOffset) > 120) {
-      let bestDist = Infinity;
-      for (let i = 0; i < cardOffsets.length; i += 1) {
-        const dist = Math.abs(cardOffsets[i] - currentX);
-        if (dist < bestDist) {
-          bestDist = dist;
-          nextIndex = i;
-        }
-      }
-    } else if (dragOffset < -60 || velocity < -0.35) {
-      nextIndex = Math.min(loopProjects.length - 1, trackIndex + 1);
-    } else if (dragOffset > 60 || velocity > 0.35) {
-      nextIndex = Math.max(0, trackIndex - 1);
-    }
-
-    setSkipTransition(false);
-    setTrackIndex(nextIndex);
-    setIsDragging(false);
-    setDragOffset(0);
-  };
-
-  const activeIndex = isMobileViewport() ? mobileActiveIndex : ((trackIndex % total) + total) % total;
   const counterText = `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-  const translateX = -cardOffsets[trackIndex] + dragOffset;
 
   return (
     <section id="work" className="work-section">
       <div className="work-container">
-        {/* <div className="work-badge-row">
-          <TimeBadge time="12:00 AM" label="MIDNIGHT" icon="moon" rotate="1.5deg" />
-        </div> */}
-
         <div className="work-trusted-title">trusted by</div>
 
         <div className="work-brands">
@@ -313,12 +200,9 @@ export default function WorkSection() {
                 loading="lazy"
               />
             ) : (
-              '[ LOGO ]'
+              brand.name
             );
-
-            const boxClass = brand.logoUrl
-              ? 'work-brand-box work-brand-box--has-logo'
-              : 'work-brand-box';
+            const boxClass = `work-brand-box${brand.logoUrl ? ' work-brand-box--has-logo' : ''}`;
 
             return (
               <div
@@ -397,128 +281,81 @@ export default function WorkSection() {
           </div>
         </div>
 
-        <div className="work-filmstrip-wrap">
-          <svg
-            viewBox="0 0 1440 90"
-            preserveAspectRatio="none"
-            className="work-red-string"
-            fill="none"
-            stroke="#E0452F"
-            strokeWidth="3"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <path d="M-10,34 Q200,70 400,40 T820,44 T1250,36 T1460,46" />
-          </svg>
+        <div className="work-stack-stage" role="region" aria-label="Featured project reels">
+          <div className="work-stack-track">
+            {PROJECTS.map((project, index) => {
+              const offset = getSignedOffset(index, activeIndex, total);
+              const isFront = offset === 0;
+              const slotStyle = getCardSlotStyle(offset);
+              const isVideo = isVideoUrl(project.mediaUrl);
+              const igEmbed = !isVideo ? getInstagramEmbedUrl(project.mediaUrl) : null;
 
-          <div
-            ref={stripRef}
-            className={`work-cards${isDragging ? ' work-cards--dragging' : ''}`}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={finishDrag}
-            onPointerCancel={finishDrag}
-          >
-            <div
-              ref={trackRef}
-              className={`work-cards-track${
-                isDragging || skipTransition ? ' work-cards-track--dragging' : ''
-              }`}
-              style={{ transform: `translateX(${translateX}px)` }}
-              onTransitionEnd={(e) => {
-                if (e.target === e.currentTarget) {
-                  normalizeTrackIndex(trackIndex);
-                }
-              }}
-            >
-              {loopProjects.map((project, index) => {
-                const isPortrait = project.aspect === '9/16';
-                const baseIndex = index % total;
-                return (
-                  <div
-                    key={`${project.num}-${index}`}
-                    className={`work-card ${isPortrait ? 'work-card--portrait' : 'work-card--landscape'}`}
-                  >
-                    <div className="work-pin" />
-                    <div className="work-film-frame">
-                      <div className="work-film-perfs" />
-                      <div className="work-thumb-wrap">
-                        <div
-                          data-picture-slot=""
-                          className={`work-thumb-slot ${isPortrait ? 'work-thumb-slot--portrait' : 'work-thumb-slot--landscape'}`}
-                          onDoubleClick={() => {
-                            if (isVideoUrl(project.mediaUrl)) {
-                              setModalProject(project);
-                            }
-                          }}
-                        >
-                          {project.mediaUrl ? (
-                            isVideoUrl(project.mediaUrl) ? (
-                              <video
-                                src={project.mediaUrl}
-                                crossOrigin="anonymous"
-                                className="work-thumb-media work-thumb-media--interactive"
-                                title="Double-click to open in player"
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                                preload="auto"
-                                onDoubleClick={() => setModalProject(project)}
-                                onLoadedMetadata={(e) =>
-                                  handleMediaAspect(
-                                    baseIndex,
-                                    e.currentTarget.videoWidth,
-                                    e.currentTarget.videoHeight
-                                  )
-                                }
-                              />
-                            ) : getInstagramEmbedUrl(project.mediaUrl) ? (
-                              <iframe
-                                src={getInstagramEmbedUrl(project.mediaUrl)}
-                                title={project.title}
-                                className="work-thumb-media"
-                                style={{ border: 'none' }}
-                                allow="autoplay; encrypted-media"
-                                allowFullScreen
-                              />
-                            ) : (
-                              <img
-                                src={project.mediaUrl}
-                                alt={project.title}
-                                className="work-thumb-media"
-                                draggable={false}
-                                onLoad={(e) =>
-                                  handleMediaAspect(
-                                    baseIndex,
-                                    e.currentTarget.naturalWidth,
-                                    e.currentTarget.naturalHeight
-                                  )
-                                }
-                              />
-                            )
-                          ) : (
-                            `DROP ${isPortrait ? '9:16 REEL' : '16:9'} MEDIA`
-                          )}
-                        </div>
-                      </div>
-                      <div className="work-film-meta">
-                        <span>{project.frame}</span>
-                        <span>{project.code}</span>
-                      </div>
-                      <div className="work-film-perfs" />
-                    </div>
-                    <div className="work-project-title">{project.title}</div>
-                    <div className="work-project-category">
-                      {project.num} — {project.category}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+              return (
+                <div
+                  key={project.num}
+                  role="button"
+                  tabIndex={Math.abs(offset) <= 2 ? 0 : -1}
+                  aria-label={`${project.category} — ${project.title}`}
+                  aria-current={isFront ? 'true' : undefined}
+                  className={`work-stack-card${isFront ? ' work-stack-card--front' : ''}`}
+                  style={slotStyle}
+                  onClick={() => {
+                    if (!isFront) {
+                      setActiveIndex(index);
+                    } else if (isVideo) {
+                      setModalProject(project);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      if (!isFront) {
+                        setActiveIndex(index);
+                      } else if (isVideo) {
+                        setModalProject(project);
+                      }
+                    }
+                  }}
+                >
+                  {isVideo ? (
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[index] = el;
+                      }}
+                      src={project.mediaUrl}
+                      crossOrigin="anonymous"
+                      className="work-stack-media"
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                    />
+                  ) : igEmbed ? (
+                    <iframe
+                      src={igEmbed}
+                      title={project.title}
+                      className="work-stack-media"
+                      style={{ border: 'none' }}
+                      allow="autoplay; encrypted-media"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <img
+                      src={project.mediaUrl}
+                      alt={project.title}
+                      className="work-stack-media"
+                      draggable={false}
+                    />
+                  )}
+                  <div className="work-stack-scrim" aria-hidden="true" />
+                  <span className="work-stack-category">{project.category}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
+
       {modalProject &&
         createPortal(
           <div

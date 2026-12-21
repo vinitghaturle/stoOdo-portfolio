@@ -287,10 +287,8 @@
   }
 
   .story-walker {
-    left: 30%;
     width: 44px;
     height: 70px;
-    transform: none !important;
   }
 
   .story-walker svg {

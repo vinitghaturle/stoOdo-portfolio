@@ -278,12 +278,6 @@
     border-radius: 50%;
   }
 
-  .rnav-glass,
-  .rnav-mobile-glass {
-    background: rgba(255, 253, 244, 0.93) !important;
-    backdrop-filter: blur(10px) !important;
-  }
-
   .rnav-mobile-menu-inner {
     max-height: calc(100dvh - 100px);
     overflow-y: auto;

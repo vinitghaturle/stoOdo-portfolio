@@ -104,6 +104,16 @@ a:hover {
     scroll-margin-top: 0;
   }
 
+  .cutout-about,
+  .cutout-story-sm,
+  .cutout-story-lg,
+  .cutout-work,
+  .cutout-services,
+  .cutout-contact {
+    letter-spacing: 0.04em !important;
+    word-spacing: 0.14em;
+  }
+
   .cutout-about {
     font-size: clamp(38px, 8.5vw, 86px);
   }
@@ -117,7 +127,7 @@ a:hover {
   }
 
   .cutout-work {
-    font-size: clamp(32px, 6vw, 58px);
+    font-size: clamp(22px, 5.5vw, 36px);
   }
 
   .cutout-services {

@@ -184,6 +184,75 @@
   color: #17150F;
 }
 
+.work-stack-stage {
+  --stack-card-w: 310px;
+  --stack-offset-1: 55%;
+  --stack-offset-2: 105%;
+  position: relative;
+  width: 100%;
+  margin-top: 56px;
+  padding: 16px 0 28px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.work-stack-track {
+  position: relative;
+  width: var(--stack-card-w);
+  aspect-ratio: 9 / 14;
+}
+
+.work-stack-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0B0C1E;
+  cursor: pointer;
+  user-select: none;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-stack-card--front {
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.work-stack-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.work-stack-scrim {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+
+.work-stack-category {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 14px 16px;
+  font-family: Karla, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
 .work-filmstrip-wrap {
   position: relative;
   margin-top: 64px;
@@ -477,7 +546,36 @@
   }
 
   .work-header-row {
+    flex-wrap: nowrap;
+    gap: 10px;
     padding: 54px var(--gutter, clamp(20px, 5vw, 56px)) 0;
+  }
+
+  .work-controls {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .work-nav-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .work-stack-stage {
+    --stack-card-w: clamp(190px, 54vw, 250px);
+    --stack-offset-1: 48%;
+    --stack-offset-2: 88%;
+    margin-top: 36px;
+    padding: 12px 0 20px;
+  }
+
+  .work-stack-card {
+    border-radius: 16px;
+  }
+
+  .work-stack-category {
+    padding: 11px 13px;
+    font-size: 13px;
   }
 
   .work-filmstrip-wrap {

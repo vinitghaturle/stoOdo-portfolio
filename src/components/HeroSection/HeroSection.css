@@ -90,7 +90,10 @@
 
 @media (max-width: 767px) {
   .hero {
+    box-sizing: border-box;
     height: auto;
+    max-height: 100vh;
+    max-height: 100svh;
     padding: 84px 0 40px;
   }
 
@@ -129,9 +132,9 @@
     z-index: 2;
     left: auto;
     top: auto;
-    width: min(95%, 420px);
+    width: min(84%, 340px);
     height: auto;
-    margin: -35% auto -40px;
+    margin: -55% auto -40px;
     transform: none;
     transform-origin: bottom center;
   }
